@@ -1,0 +1,172 @@
+
+
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+
+import Button from "../common/Button";
+import logo from "../../assets/Logo.png";
+
+const links = [
+  { to: "/sell-your-truck", label: "Sell Your Truck" },
+  { to: "/how-it-works", label: "How it works" },
+  { to: "/collection-across-spain", label: "Collection across Spain" },
+  { to: "/about-us", label: "About Us" },
+];
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  // Prevent body scrolling when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [open]);
+
+  const closeMenu = () => setOpen(false);
+
+  return (
+    <>
+      {/* Navbar */}
+      <header className="absolute inset-x-3 top-3 z-30 sm:inset-x-5 sm:top-4 xl:inset-x-8">
+        <div className="mx-auto flex h-[68px] w-full max-w-[18  40px] items-center justify-between gap-3 rounded-xl bg-white px-4 shadow-sm sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[110px] xl:px-[30px]">
+
+          {/* Logo */}
+          <Link
+            to="/"
+            onClick={closeMenu}
+            className="flex shrink-0 items-center"
+          >
+            <img
+              src={logo}
+              alt="Compramos Tu Camión"
+              className="h-auto w-[110px] object-contain sm:w-[140px] md:w-[170px] xl:w-[210px] 2xl:w-[224px]"
+            />
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-4 xl:flex 2xl:gap-[30px]">
+            {links.map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className={({ isActive }) =>
+                  `whitespace-nowrap font-primary text-[14px] leading-[18px] font-medium transition-colors duration-200 2xl:text-[18px] ${
+                    isActive
+                      ? "text-primary"
+                      : "text-dark hover:text-primary"
+                  }`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Desktop CTA */}
+          <div className="hidden shrink-0 xl:block">
+            <Button
+              href="#valuation"
+              className="!px-5 !py-3 !text-[14px] !leading-[18.57px] !font-medium !bg-primary !text-white hover:!bg-navy 2xl:!px-[30px] 2xl:!py-4 2xl:!text-[18px]"
+            >
+              Get a free valuation
+            </Button>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-navy transition hover:bg-gray-100 xl:hidden"
+          >
+            <Menu size={25} strokeWidth={1.8} />
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Overlay */}
+      <div
+        onClick={closeMenu}
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 xl:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      />
+
+      {/* Mobile Sidebar */}
+      <aside
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+        className={`fixed left-0 top-0 z-50 flex h-dvh w-[85%] max-w-[360px] flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out xl:hidden ${
+          open ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        {/* Sidebar Header */}
+        <div className="flex h-[75px] shrink-0 items-center justify-between border-b border-border px-5">
+          <Link to="/" onClick={closeMenu}>
+            <img
+              src={logo}
+              alt="Compramos Tu Camión"
+              className="w-[140px] object-contain"
+            />
+          </Link>
+
+          <button
+            type="button"
+            onClick={closeMenu}
+            aria-label="Close menu"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-navy transition hover:bg-gray-200"
+          >
+            <X size={22} />
+          </button>
+        </div>
+
+        {/* Sidebar Navigation */}
+        <nav className="flex flex-1 flex-col gap-2 overflow-y-auto px-5 py-7">
+          {links.map(({ to, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                `rounded-lg px-4 py-4 font-primary text-[15px] font-medium transition-all duration-200 ${
+                  isActive
+                    ? "bg-orange-50 text-primary"
+                    : "text-dark hover:bg-gray-50 hover:text-primary"
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Sidebar CTA */}
+        <div className="shrink-0 border-t border-border p-5">
+          <Button
+            href="#valuation"
+            className="w-full !justify-center !rounded-full"
+          >
+            Get a free valuation
+          </Button>
+        </div>
+      </aside>
+    </>
+  );
+}
