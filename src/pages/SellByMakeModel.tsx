@@ -1,4 +1,4 @@
-import { Clock, CreditCard, ShieldOff } from "lucide-react";
+import { Clock } from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
