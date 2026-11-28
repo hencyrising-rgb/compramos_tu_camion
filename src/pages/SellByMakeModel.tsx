@@ -171,11 +171,14 @@ export default function SellByMakeModel() {
 </Section>
 
 
-      <Section className="pb-[110px]">
+      <Section className="pb-[110px] ">
         <SectionTitle center tag="Popular models" title="The ranges and models we search for most" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {models.map((m) => <ImageCard 
-           imageClassName="h-[220px] w-[300px]"
+           imageClassName="!h-[220px] w-[300px] p-[20px] "
+            descriptionClassName="text-[16px] leading-[28px] mt-[15px] "
+             titleClassName="text-[20px] text-navy !leading-[20px]"
+             className="pb-[30px]"
            key={m.title} {...m} />)}
         </div>
       </Section>

@@ -1,14 +1,19 @@
-import { ClipboardCheck, CircleCheck, FileSignature, FileText, IdCard, Truck, UserCheck, Building2, HelpCircle } from "lucide-react";
+import { Check, Info, FileText,  Truck, UserCheck, Building2} from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
 import ImageText from "../components/common/ImageText";
 import FeatureGrid from "../components/common/FeatureGrid";
-import IconBox from "../components/common/IconBox";
 import Manufacturers from "../components/common/Manufacturers";
 import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Faq from "../components/common/Faq";
+import bg from "../assets/background5.png";
+import document from "../assets/document.png";
+import image from "../assets/Container (4).png";
+import icon from "../assets/step1.png";
+import icon2 from "../assets/Frame (7).png";
+import icon3 from "../assets/Frame (8).png";
 
 const checklist = [
   "Vehicle registration documentation",
@@ -25,10 +30,10 @@ const company = [
 ];
 
 const process = [
-  { icon: IdCard, title: "Identity and Ownership Validation", text: "Verify the seller's and buyer's identities using the required DNI/NIE or company CIF. Confirm vehicle ownership and check for encumbrances that could prevent a valid sale." },
-  { icon: ClipboardCheck, title: "Technical and Tachograph Certification", text: "Ensure the e-ITV reflects approved modifications and verify the tachograph's latest biennial inspection certificate. Defective seals or expired inspections may delay the transfer and lead to penalties." },
+  { image: icon2, title: "Identity and Ownership Validation", text: "Verify the seller's and buyer's identities using the required DNI/NIE or company CIF. Confirm vehicle ownership and check for encumbrances that could prevent a valid sale." },
+  { image: icon3, title: "Technical and Tachograph Certification", text: "Ensure the e-ITV reflects approved modifications and verify the tachograph's latest biennial inspection certificate. Defective seals or expired inspections may delay the transfer and lead to penalties." },
   { icon: Truck, title: "REAT and LOTT Compliance", text: "Verify that the MDL or MDP Transport Card is correctly registered via the REAT and check for outstanding penalties under the LOTT to support a smooth ownership transfer." },
-  { icon: FileSignature, title: "Secure Contract and Notification of Sale", text: "Sign a detailed purchase agreement covering the delivery time and emissions declaration. Complete the Notification of Sale to inform the authorities that you are no longer responsible for the truck." },
+  { image:icon, title: "Secure Contract and Notification of Sale", text: "Sign a detailed purchase agreement covering the delivery time and emissions declaration. Complete the Notification of Sale to inform the authorities that you are no longer responsible for the truck." },
 ];
 
 const faqs = [
@@ -48,7 +53,7 @@ export default function DocumentsRequired() {
         tag="Selling documentation"
         title="Know Which Documents You Need to Sell Your Truck"
         text="Prepare the right documents to sell your truck with confidence. Follow our guide to understand the paperwork required for a smooth sale."
-        image=""
+        image={bg}
         badges={["Document Checklist", "Professional Guidance", "Smooth Selling Process"]}
       />
 
@@ -58,41 +63,73 @@ export default function DocumentsRequired() {
           tag="Prepare for your sale"
           title="Get Your Truck Sale Documents Ready"
           text="The documents required for a truck sale depend on the vehicle, ownership, seller type, and individual circumstances. Understanding the requirements early can help you prepare for the next steps."
-          image="/images/documents-hands.jpg"
+          image={document}
           button={{ label: "Start Your Valuation" }}
         />
       </Section>
+<Section>
+  <SectionTitle center tag="For individual owners" title="Documents You May Need as a Private Seller" />
 
-      <Section>
-        <SectionTitle center tag="For individual owners" title="Documents You May Need as a Private Seller" />
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-xl border border-border p-6">
-            <h3 className="text-sm font-semibold text-dark">Document Checklist</h3>
-            <ul className="mt-4 space-y-3">
-              {checklist.map((item) => (
-                <li key={item} className="flex gap-2 text-sm"><CircleCheck size={16} className="mt-0.5 shrink-0 text-primary" />{item}</li>
-              ))}
-            </ul>
-            <p className="mt-5 border-t border-border pt-4 text-xs">These are general document categories, not a definitive legal checklist. Precise requirements must be verified against current Spanish regulations and the specific vehicle and transaction.</p>
-          </div>
-          <div className="flex flex-col gap-4">
-            <img src="/images/documents-trucks.jpg" alt="" className="h-56 w-full rounded-xl object-cover" />
-            <div className="flex gap-4 rounded-xl border border-border p-5">
-              <IconBox icon={HelpCircle} />
-              <div>
-                <h3 className="text-sm font-semibold text-dark">Not sure what applies to you?</h3>
-                <p className="mt-1 text-xs">Our team can help clarify which documents may be relevant to your specific truck and situation. Request a valuation to get started.</p>
-              </div>
-            </div>
-          </div>
+  <div className="grid gap-5 lg:grid-cols-2">
+    {/* Left: checklist card */}
+    <div className="rounded-xl border border-border bg-white pt-5 pb-5">
+      <h3 className="px-5 text-[20px] leading-[20px] font-semibold text-dark">
+        Document Checklist
+      </h3>
+
+      <ul className="mt-[15px]">
+        {checklist.map((item) => (
+          <li
+            key={item}
+            className="flex items-center gap-3 border-b border-border px-5 py-[19px] text-base leading-[20px] text-dark"
+          >
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary">
+              <Check size={12} strokeWidth={3} className="text-white" />
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      <p className="px-5 pt-[25px] text-base leading-7 text-gray-600">
+        These are general document categories, not a definitive legal checklist. Precise
+        requirements must be verified against current Spanish regulations and the specific
+        vehicle and transaction.
+      </p>
+    </div>
+
+    {/* Right: image + help card */}
+    <div className="flex flex-col gap-5">
+      <img
+        src={image}
+        alt=""
+        className="h-[341px] w-full rounded-xl object-cover"
+      />
+
+      <div className="flex flex-1 items-start gap-5 rounded-xl border border-border bg-white p-5">
+        <div className="flex size-[58px] shrink-0 items-center justify-center rounded-full bg-primary">
+          <Info size={24} className="text-white" />
         </div>
-      </Section>
+        <div>
+          <h3 className="text-xl font-medium leading-7 text-dark">
+            Not sure what applies to you?
+          </h3>
+          <p className="mt-[20px] text-base leading-7 text-gray-600">
+            Our team can help clarify which documents may be relevant to your specific truck
+            and situation. Request a valuation to get started.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
 
       <Manufacturers />
 
-      <Section>
+      <Section className="mb-[110px]">
         <SectionTitle center tag="For business sellers" title="Documentation for Company-Owned Trucks" />
-        <FeatureGrid items={company} cols={3} variant="gray" />
+        <FeatureGrid items={company} cols={3} variant="gray"
+        titleClassName="!leading-[32px]" />
       </Section>
 
       <CtaBanner withCall title="Not Sure Which Documents You Need?" text="Tell us about your truck and your selling situation. Our team can help you understand which information may be needed to review your request." />

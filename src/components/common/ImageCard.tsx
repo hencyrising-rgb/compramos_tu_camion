@@ -8,6 +8,7 @@ type Props = {
   className?: string;
   imageClassName?: string;
   descriptionClassName?: string;
+  titleClassName?: string;
 };
 
 export default function ImageCard({
@@ -19,10 +20,11 @@ export default function ImageCard({
   className = "",
   imageClassName = "",
   descriptionClassName = "",
+  titleClassName = "",
 }: Props) {
   return (
     <article className={`overflow-hidden rounded-[12px] border border-[#E7E7E8] bg-white ${className}`}>
-      <div className={`relative ${noImagePadding ? "" : "px-[10px] pt-[10px]"}`}>
+      <div className={`relative ${noImagePadding ? "" : ""}`}>
         <img
           src={image}
           alt={title}
@@ -36,10 +38,10 @@ export default function ImageCard({
         )}
       </div>
 
-      <div className="px-[15px] py-[20px]">
-        <h3 className="text-[16px] leading-[26px] font-semibold text-dark">
-          {title}
-        </h3>
+      <div className="px-[20px]">
+        <h3 className={`text-[16px] leading-[26px] font-semibold text-dark ${titleClassName}`}>
+  {title}
+</h3>
 
         {text && (
           <p className={`mt-[10px] text-[14px] leading-[22px] text-gray ${descriptionClassName}`}>

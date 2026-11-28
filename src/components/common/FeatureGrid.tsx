@@ -10,12 +10,14 @@ export type Feature = {
   title: string;
   text: string;
   button?: string;
+  titleClassName?: string;
 };
 
 type Props = {
   items: Feature[];
   cols?: 2 | 3 | 4;
   variant?: "gray" | "white" | "plain";
+   titleClassName?: string;
 };
 
 const colClass = {
@@ -34,10 +36,11 @@ export default function FeatureGrid({
   items,
   cols = 3,
   variant = "gray",
+  titleClassName = "",
 }: Props) {
   return (
     <div
-      className={`grid grid-cols-1 gap-x-8 gap-y-10 ${colClass[cols]} ${
+      className={`grid grid-cols-1 gap-x-8 gap-y-[20px] ${colClass[cols]} ${
         cols === 4 ? "lg:[&>div:nth-child(even)]:mt-10" : ""
       }`}
     >
@@ -62,14 +65,14 @@ export default function FeatureGrid({
 
           {/* Title */}
           <h3
-            className={
-              variant === "plain"
-                ? "text-[18px] leading-[26px] font-semibold text-navy"
-                : "mt-[20px] text-[20px] leading-[20px] font-semibold text-dark"
-            }
-          >
-            {title}
-          </h3>
+  className={`${
+    variant === "plain"
+      ? "text-[18px] leading-[26px] font-semibold text-navy"
+      : "mt-[20px] text-[20px] leading-[20px] font-semibold text-dark"
+  } ${titleClassName}`}
+>
+  {title}
+</h3>
 
           {/* Description */}
           <p

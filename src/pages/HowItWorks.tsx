@@ -7,6 +7,7 @@ import FeatureGrid from "../components/common/FeatureGrid";
 import Steps from "../components/common/Steps";
 import PillCheckList from "../components/common/PillCheckList";
 import Faq from "../components/common/Faq";
+import bg from "../assets/background6.png";
 
 const steps = [
   { icon: FilePen, title: "Tell Us About Your Truck", text: "Fill in our valuation form with your truck's basic details, including its make, model, year, mileage and condition. Add a few photos to help us understand your vehicle better." },
@@ -38,7 +39,7 @@ export default function HowItWorks() {
         tag="Simple and transparent process"
         title="Sell Your Truck in 3 Simple Steps"
         text="Selling your truck doesn't have to be complicated. Share your details, receive a professional valuation and complete the sale with support from our team."
-        image=""
+        image={bg}
         badges={["No Obligation", "Fast Process", "Anywhere in Spain"]}
       />
 
