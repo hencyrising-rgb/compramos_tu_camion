@@ -1,4 +1,11 @@
-import { BarChart3, CircleCheck, FilePen, FileText, Handshake, MapPin, Phone, UserCheck, Eye, ShieldCheck } from "lucide-react";
+import {
+  CircleCheckBig,
+  ChartNoAxesColumn,
+  FileText,
+  MapPin,
+  UserCheck,
+  Eye,
+} from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
@@ -10,24 +17,64 @@ import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
+import background from "../assets/background2.png";
+import step3 from "../assets/step3.png"
+import step2 from "../assets/SVG (6).png";
+import step1 from "../assets/SVG (7).png";
+import icon from "../assets/SVG (8).png";
+
+
 
 const steps = [
-  { icon: FilePen, title: "Share Your Truck Details", text: "Tell us about your truck, including its make, model, registration year and mileage. You can do this quickly online or by phone." },
-  { icon: Phone, title: "Receive a Valuation", text: "Our team reviews the information you provide and contacts you to discuss your truck's valuation and answer any questions." },
-  { icon: Handshake, title: "Complete the Sale", text: "If you agree to the offer, our team will guide you through the next steps, documentation, and collection arrangements." },
+  {
+    image: step1,
+    title: "Share Your Truck Details",
+    text: "Tell us about your truck, including its make, model, registration year and mileage. You can do this quickly online or by phone.",
+  },
+  {
+    image: step2,
+    title: "Receive a Valuation",
+    text: "Our team reviews the information you provide and contacts you to discuss your truck's valuation and answer any questions.",
+  },
+  {
+    image: step3,
+    title: "Complete the Sale",
+    text: "If you agree to the offer, our team will guide you through the next steps, documentation, and collection arrangements.",
+  },
 ];
+
 
 const guidance = [
   { icon: UserCheck, title: "Professional Guidance", text: "Our experienced team is available to answer your questions and explain each step of the selling process clearly." },
   { icon: Eye, title: "Clear and Transparent Process", text: "We explain how valuations are made and what to expect so there are no surprises during the sale." },
-  { icon: ShieldCheck, title: "Support With the Sale", text: "From initial valuation to final collection, our team is available to support you throughout the entire selling journey." },
+  { image:icon, title: "Support With the Sale", text: "From initial valuation to final collection, our team is available to support you throughout the entire selling journey." },
 ];
 
 const simple = [
-  { icon: BarChart3, title: "Fair Truck Valuation", text: "Receive an offer based on your truck's details and market considerations." },
-  { icon: CircleCheck, title: "Straightforward Process", text: "Understand the next steps without unnecessary complications or delays." },
-  { icon: FileText, title: "Paperwork Support", text: "Get guidance with the documentation needed for the sale of your vehicle." },
-  { icon: MapPin, title: "Convenient Collection", text: "Discuss collection arrangements with our team at a time that suits you." },
+  {
+    icon: ChartNoAxesColumn,
+    iconColor: "#F17612",
+    title: "Fair Truck Valuation",
+    text: "Receive an offer based on your truck's details and market considerations.",
+  },
+  {
+    icon: CircleCheckBig,
+    iconColor: "#092B55",
+    title: "Straightforward Process",
+    text: "Understand the next steps without unnecessary complications or delays.",
+  },
+  {
+    icon: FileText,
+    iconColor: "#F17612",
+    title: "Paperwork Support",
+    text: "Get guidance with the documentation needed for the sale of your vehicle.",
+  },
+  {
+    icon: MapPin,
+    iconColor: "#092B55",
+    title: "Convenient Collection",
+    text: "Discuss collection arrangements with our team at a time that suits you.",
+  },
 ];
 
 const faqs = [
@@ -42,12 +89,12 @@ const faqs = [
 export default function SellYourTruck() {
   return (
     <>
-      {/* TODO: Set the page-specific hero image when the correct asset is available. */}
+     
       <Hero
         tag="Private truck sellers"
         title="Sell Your Truck Privately, Without the Hassle"
         text="Sell your used truck with confidence. Get a fair valuation, a straightforward selling process, and professional support from our team."
-        image=""
+        image={background}
         secondary={{ label: "How It Works", to: "/how-it-works" }}
         badges={["No Obligation", "Fair Valuation", "Professional Support"]}
       />
@@ -60,19 +107,37 @@ export default function SellYourTruck() {
         <Steps items={steps} />
       </Section>
 
-      <Section>
-        <div className="grid gap-8 lg:grid-cols-4">
-          <div>
-            <Tag>Why choose us</Tag>
-            <h2 className="mt-3 text-2xl font-medium text-navy md:text-3xl">A More Straightforward Way to Sell Your Truck</h2>
-            <p className="mt-3 text-sm">Selling a commercial vehicle can involve several steps. Our team helps you understand the process and guides you through the valuation and sale.</p>
-            <Button href="#valuation" className="mt-6">Get a Free Valuation</Button>
-          </div>
-          <div className="lg:col-span-3">
-            <FeatureGrid items={guidance} cols={3} variant="plain" />
-          </div>
-        </div>
-      </Section>
+      
+<Section className="mb-[110px]">
+  <div className="grid grid-cols-1 items-center gap-[25px] lg:grid-cols-[449px_minmax(0,1fr)]">
+  
+
+    {/* Left Content */}
+    <div>
+      <Tag>Why choose us</Tag>
+
+      <h2 className="mt-[15px] text-2xl leading-[36px] font-medium text-navy md:text-[40px] leading-[60px] font-secondary">
+        A More Straightforward Way to Sell Your Truck
+      </h2>
+
+      <p className="mt-[20px] text-[16px] leading-[26px] text-gray">
+        Selling a commercial vehicle can involve several steps. Our team helps
+        you understand the process and guides you through the valuation and sale.
+      </p>
+
+      <Button href="#valuation" className="mt-[25px]">
+        Get a Free Valuation
+      </Button>
+    </div>
+
+    {/* Right Feature Cards */}
+    <div className="min-w-0 ">
+      <FeatureGrid items={guidance} cols={3} variant="plain" />
+    </div>
+
+  </div>
+</Section>
+
 
       <CtaBanner title="Find Out What Your Truck Could Be Worth" text="Share your truck details to begin the valuation process. Our team will review your information and explain the next steps." />
 

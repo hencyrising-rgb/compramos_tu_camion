@@ -8,6 +8,7 @@ import BusinessFleetSales from "./pages/BusinessFleetSales";
 import SpecialSellingSituations from "./pages/SpecialSellingSituations";
 import SellByMakeModel from "./pages/SellByMakeModel";
 import DocumentsRequired from "./pages/DocumentsRequired";
+import Thankyou from "./pages/Thankyou";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/special-selling-situations" element={<SpecialSellingSituations />} />
         <Route path="/sell-by-make-model" element={<SellByMakeModel />} />
         <Route path="/documents-required" element={<DocumentsRequired />} />
+        <Route path="/thank-you" element={<Thankyou/>}/>
       </Route>
     </Routes>
   );

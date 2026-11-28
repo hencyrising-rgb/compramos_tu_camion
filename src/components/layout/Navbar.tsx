@@ -41,7 +41,7 @@ export default function Navbar() {
     <>
       {/* Navbar */}
       <header className="absolute inset-x-3 top-3 z-30 sm:inset-x-5 sm:top-4 xl:inset-x-8">
-        <div className="mx-auto flex h-[68px] w-full max-w-[18  40px] items-center justify-between gap-3 rounded-xl bg-white px-4 shadow-sm sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[110px] xl:px-[30px]">
+        <div className="mx-auto flex h-[68px] w-full max-w-[18  40px] items-center justify-between gap-3 rounded-xl bg-white px-4 shadow-sm sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[100px] xl:px-[30px]">
 
           {/* Logo */}
           <Link

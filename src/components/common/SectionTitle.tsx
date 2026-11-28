@@ -21,7 +21,7 @@ export default function SectionTitle({
 }: Props) {
   return (
     <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      <div className={`max-w-[900px] ${center ? "mx-auto text-center" : ""}`}>
+      <div className={`max-w-[1000px] ${center ? "mx-auto text-center" : ""}`}>
         {tag && <Tag>{tag}</Tag>}
 
         <h2

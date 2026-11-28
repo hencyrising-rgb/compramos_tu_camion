@@ -1,26 +1,36 @@
-import { Building2, FileCheck, HeartPulse, Landmark, Lock, Palmtree, Scale } from "lucide-react";
+import { BuildingComplex, HeartHandshake, Shield  } from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
 import ImageText from "../components/common/ImageText";
 import FeatureGrid from "../components/common/FeatureGrid";
-import CheckList from "../components/common/CheckList";
 import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
+import PillCheckList from "../components/common/PillCheckList";
+import bg from "../assets/background3.png";
+import truck from "../assets/truck3.png";
+import team from "../assets/team.png";
+import icon1 from "../assets/SVG (9).png"
+import icon2 from "../assets/SVG (10).png"
+import SituationCards from "../components/common/SituationCards";
+import icon4 from "../assets/SVG (9).png";
+import icon3 from "../assets/SVG (11).png";
+
+
 
 const situations = [
-  { icon: Palmtree, title: "Retirement", text: "Planning to retire from the transport industry? Explore the steps involved in selling your truck as part of your transition.", button: "Discuss Your Sale" },
-  { icon: Building2, title: "Business Closure", text: "Closing or restructuring your business? Get guidance on the information needed to discuss selling your commercial vehicle.", button: "Explore Options" },
-  { icon: HeartPulse, title: "Illness or Personal Circumstances", text: "If health or personal circumstances make managing your truck difficult, contact our team to discuss the selling process and available support.", button: "Contact Our Team" },
-  { icon: Landmark, title: "Outstanding Debt or Vehicle Liens", text: "If your truck has an outstanding finance balance or lien, the available options depend on the specific situation. Contact our team before proceeding.", button: "Discuss Your Situation" },
+  { image: icon3, title: "Retirement", text: "Planning to retire from the transport industry? Explore the steps involved in selling your truck as part of your transition.", button: "Discuss Your Sale" },
+  { icon: BuildingComplex, title: "Business Closure", text: "Closing or restructuring your business? Get guidance on the information needed to discuss selling your commercial vehicle.", button: "Explore Options" },
+  { icon: HeartHandshake, title: "Illness or Personal Circumstances", text: "If health or personal circumstances make managing your truck difficult, contact our team to discuss the selling process and available support.", button: "Contact Our Team" },
+  { image:icon4, title: "Outstanding Debt or Vehicle Liens", text: "If your truck has an outstanding finance balance or lien, the available options depend on the specific situation. Contact our team before proceeding.", button: "Discuss Your Situation" },
 ];
 
 const legal = [
-  { icon: FileCheck, title: "Forget about the DGT", text: "Selling heavy goods vehicles involves complex procedures. When you entrust the sale of your truck to us, you can forget about the DGT (Spanish Traffic Authority), cumbersome ownership transfers, canceling liens, and sales notifications." },
-  { icon: Lock, title: "Guaranteed Security", text: "We guarantee a secure truck sale, with immediate payment via bank transfer or your preferred method. Zero risk of non-payment, bounced checks, installment payments, or fraud." },
-  { icon: Scale, title: "Legal support", text: "We work with specialized agencies in Spain to ensure all documentation is legally compliant, the specific circumstances. Simplify your processes and keep up-to-date with all regulations, giving you complete peace of mind." },
+  { image:icon2, title: "Forget about the DGT", text: "Selling heavy goods vehicles involves complex procedures. When you entrust the sale of your truck to us, you can forget about the DGT (Spanish Traffic Authority), cumbersome ownership transfers, canceling liens, and sales notifications." },
+  { icon:Shield, title: "Guaranteed Security", text: "We guarantee a secure truck sale, with immediate payment via bank transfer or your preferred method. Zero risk of non-payment, bounced checks, installment payments, or fraud." },
+  { image:icon1, title: "Legal support", text: "We work with specialized agencies in Spain to ensure all documentation is legally compliant, the specific circumstances. Simplify your processes and keep up-to-date with all regulations, giving you complete peace of mind." },
 ];
 
 const faqs = [
@@ -40,34 +50,34 @@ export default function SpecialSellingSituations() {
         tag="Special selling situations"
         title="Selling Your Truck in a Difficult Situation?"
         text="Facing a difficult situation? Get professional guidance to sell your truck with confidence."
-        image=""
+        image={bg}
         badges={["Flexible Solutions", "Expert Guidance", "Hassle-Free Process"]}
       />
 
-      <Section>
+      <Section className="mb-[110px]">
         <ImageText
           imageLeft
           tag="Support when you need it"
           title="A Clearer Way Forward for Your Truck Sale"
           text="Selling a commercial vehicle can become more complicated when personal circumstances or business changes are involved. We help you understand the process, review your truck details, and discuss the next steps based on your situation."
-          image="/images/truck-sunset.jpg"
+          image={truck}
           button={{ label: "Get a truck appraisal now" }}
         />
       </Section>
 
-      <Section bg="light">
-        <SectionTitle center tag="How we can help" title="Solutions for Different Selling Situations" />
-        <FeatureGrid items={situations} cols={4} variant="white" />
-      </Section>
+      <Section bg="light" className="pb-[110px]">
+  <SectionTitle center tag="How we can help" title="Solutions for Different Selling Situations" />
+  <SituationCards items={situations} />
+</Section>
 
-      <Section>
+      <Section className="pb-[110px]">
         <ImageText
           tag="Your business, your needs"
           title="Every Situation Deserves a Clear Explanation"
           text="You do not need to know every step before contacting us. Share the basic details of your truck and explain your circumstances. Our team can help you understand the information needed to assess your request."
-          image="/images/documents-review.jpg"
+          image={team}
         >
-          <CheckList pill items={["Explain your circumstances to our team", "Understand the information needed for your valuation", "Discuss the documentation and next steps for your situation"]} />
+          <PillCheckList items={["Explain your circumstances to our team", "Understand the information needed for your valuation", "Discuss the documentation and next steps for your situation"]} />
         </ImageText>
       </Section>
 

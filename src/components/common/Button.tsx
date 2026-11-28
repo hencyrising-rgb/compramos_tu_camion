@@ -20,7 +20,7 @@ const styles = {
     "border border-white/70  text-white hover:bg-white/10  py-[16px] px-[30px] text-[14px] leading-[14px] lg:text-[18px] lg:leading-[18px]",
 
   outlineDark:
-    "text-navy hover:bg-navy hover:text-white py-[16px] px-[30px] text-[14px] leading-[14px] lg:text-[18px] lg:leading-[18px]",
+    "text-navy hover:bg-navy hover:text-white py-[16px] px-[30px] text-[14px] leading-[14px] lg:text-[18px] lg:leading-[18px] border border-[#092B55]",
 
   success:
     "bg-success text-white hover:opacity-90 py-[16px] px-[30px] text-[14px] leading-[14px] lg:text-[18px] lg:leading-[18px]",

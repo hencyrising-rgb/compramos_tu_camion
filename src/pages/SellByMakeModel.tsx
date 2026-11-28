@@ -2,6 +2,9 @@ import { Clock, CreditCard, ShieldOff } from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
 import ImageText from "../components/common/ImageText";
 import ImageCard from "../components/common/ImageCard";
 import FeatureGrid from "../components/common/FeatureGrid";
@@ -10,24 +13,75 @@ import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
+import bg from "../assets/background4.png";
+import image from "../assets/image2.png";
+import truck from "../assets/Mask group (3).png";
+import truck2 from "../assets/Mask group (5).png";
+import truck3 from "../assets/Mask group (6).png";
+import truck4 from "../assets/Mask group (7).png";
+import icon from "../assets/SVG (10).png";
+import handshake from "../assets/handshake.png";
+import image1 from "../assets/image-1.png";
+import image2 from "../assets/image-2.png";
+import image3 from "../assets/image-3.png";
+import image4 from "../assets/image-4.png";
+
+
+
 
 const manufacturers = [
-  { name: "MAN", logo: "/images/brands/man.png", text: "Analyse the strength of its chassis and engine efficiency to provide you with an appraisal that reflects its true capabilities.", button: "Selling MAN truck" },
-  { name: "Renault Trucks", logo: "/images/brands/renault.png", text: "Their balance between cost and performance makes their acquisition our priority. A trusted pillar across the Spanish transport sector.", button: "Selling Renault truck" },
-  { name: "DAF", logo: "/images/brands/daf.png", text: "DAF's comfort and fuel efficiency are highly valuable assets. Share your vehicle's details with our team to understand the conditions.", button: "Explore Models" },
-  { name: "Volvo", logo: "/images/brands/volvo.png", text: "We value its innovative efficiency technology, ensuring you get a competitive offer.", button: "Explore Models" },
+  {
+    name: "MAN",
+    logo: image1,
+    text: "Analyse the strength of its chassis and engine efficiency to provide you with an appraisal that reflects its true capabilities.",
+    button: "Selling MAN truck",
+  },
+  {
+    name: "Renault Trucks",
+    logo: image2,
+    text: "Their balance between cost and performance makes their acquisition our priority. A trusted pillar across the Spanish transport sector.",
+    button: "Selling Renault truck",
+  },
+  {
+    name: "DAF",
+    logo: image4,
+    text: "DAF's comfort and fuel efficiency are highly valuable assets. Share your vehicle's details with our team to understand the conditions.",
+    button: "Explore Models",
+  },
+  {
+    name: "Volvo",
+    logo: image3,
+    text: "We value its innovative efficiency technology, ensuring you get a competitive offer.",
+    button: "Explore Models",
+  },
+];
+const models = [
+  {
+    image: truck,
+    title: "Volvo FH 500",
+    text: "It's the undisputed leader on long-distance routes thanks to its reliability. Its fuel-saving system and 500 hp engine make it the model we're looking for most.",
+  },
+  {
+    image: truck2,
+    title: "Mercedes Actros",
+    text: "This range stands out for its cutting-edge technology, optimized aerodynamics, and driver assistance systems. These are large vehicles with guaranteed resale value, and we assure you of a highly profitable price .",
+  },
+  {
+    image: truck3,
+    title: "Scania V8",
+    text: "The legendary V8 engine is unique for its extreme power. Its exclusivity and performance under demanding conditions ensure that our valuation is always high.",
+  },
+  {
+    image: truck4,
+    title: "DAF XF",
+    text: "A highly valued range. The spaciousness of its cab is its biggest competitive advantage. The most sought-after models for valuation are the DAF XF 480 and the DAF XF 530.",
+  },
 ];
 
-const models = [
-  { image: "/images/model-volvo-fh.jpg", title: "Volvo FH 500", text: "It's the undisputed leader on long-distance routes thanks to its reliability. Its fuel-saving system and 500 hp engine make it the model we're looking for most." },
-  { image: "/images/model-actros.jpg", title: "Mercedes Actros", text: "This range stands out for its cutting-edge technology, optimized aerodynamics, and driver assistance systems. These are large vehicles with guaranteed resale value." },
-  { image: "/images/model-scania.jpg", title: "Scania V8", text: "The legendary V8 engine is unique for its extreme power, exclusivity and performance under demanding conditions that our valuation is always high." },
-  { image: "/images/model-daf-xf.jpg", title: "DAF XF", text: "A highly valued range. The spaciousness of its cab is its biggest competitive advantage. The most sought-after models are the DAF XF 480 and the DAF XF 530." },
-];
 
 const experience = [
-  { icon: CreditCard, title: "Immediate payment", text: "Avoid unnecessary delays in your transaction. Once the offer is accepted, we make the payment immediately, providing instant liquidity." },
-  { icon: ShieldOff, title: "No Guarantees", text: "We buy your vehicle as is, outright. You won't have to provide any guarantees or worry about claims after the sale." },
+  { image: icon, title: "Immediate payment", text: "Avoid unnecessary delays in your transaction. Once the offer is accepted, we make the payment immediately, providing instant liquidity." },
+  { image:handshake, title: "No Guarantees", text: "We buy your vehicle as is, outright. You won't have to provide any guarantees or worry about claims after the sale." },
   { icon: Clock, title: "Transfer within 24 hours", text: "Our specialized agency handles the change of ownership quickly and efficiently. In less than a day, your truck will be legally transferred." },
 ];
 
@@ -48,38 +102,81 @@ export default function SellByMakeModel() {
         tag="Sell by make & model"
         title="Sell Your Truck by Make and Model"
         text="Find your truck's make and model and request a valuation based on its specifications, condition and mileage."
-        image=""
+        image={bg}
         badges={["All Major Brands", "Fair Valuation", "Fast Payment"]}
       />
 
-      <Section>
+      <Section className="pb-[110px]">
         <ImageText
           tag="Truck valuation by brand"
           title="Find the Right Starting Point for Your Truck"
           text="Every truck has its own characteristics. The make, model, registration year, mileage, condition, and configuration can all help inform its valuation."
-          image="/images/truck-tipper.jpg"
+          image={image}
           button={{ label: "Request a Valuation" }}
         />
       </Section>
 
-      <Section bg="light">
-        <SectionTitle center tag="Explore truck brands" title="Find Your Truck Manufacturer" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {manufacturers.map(({ name, logo, text, button }) => (
-            <div key={name} className="rounded-xl bg-white p-6 text-center">
-              <img src={logo} alt={name} className="mx-auto h-12 object-contain" />
-              <h3 className="mt-3 text-sm font-semibold text-dark">{name}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-gray">{text}</p>
-              <Button variant="outlineDark" href="#valuation" className="mt-5">{button}</Button>
-            </div>
-          ))}
-        </div>
-      </Section>
+     <Section
+  bg="light"
+  className="overflow-hidden pb-[110px]"
+  style={{
+    backgroundImage:
+      "radial-gradient(50% 214.91% at 50% 50%, #E7E7E8 0%, #F3F3F3 55%, rgba(243, 243, 243, 0) 100%)",
+  }}
+>
+  <SectionTitle center tag="Explore truck brands" title="Find Your Truck Manufacturer" />
 
-      <Section>
+  {/* Full-width row that breaks out of the page container */}
+  <div className="relative left-1/2 w-screen -translate-x-1/2">
+    <Swiper
+      modules={[Autoplay]}
+      loop
+      speed={700}
+      autoplay={{ delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+      slidesPerView={1.15}
+      spaceBetween={24}
+      breakpoints={{
+        640: { slidesPerView: 2, spaceBetween: 24 },
+        1024: { slidesPerView: 3, spaceBetween: 30 },
+        1440: { slidesPerView: 4, spaceBetween: 30 },
+      }}
+      className="px-6 min-[1440px]:px-0"
+    >
+      {/* data is repeated so the loop always has enough slides */}
+      {[...manufacturers, ...manufacturers].map(({ name, logo, text, button }, index) => (
+        <SwiperSlide key={`${name}-${index}`} className="!h-auto">
+          <div className="flex h-full flex-col items-center rounded-xl border border-[#E7E7E8] bg-white px-[30px] py-[36px] text-center">
+            <div className="flex size-[110px] shrink-0 items-center justify-center rounded-xl bg-[#F3F3F3]">
+              <img src={logo} alt={name} className="max-h-[72px] max-w-[72px] object-contain" />
+            </div>
+
+            <h3 className="mt-[20px] text-[20px] leading-[28px] font-semibold text-dark">{name}</h3>
+
+            <p className="mt-[11px] text-[16px] leading-[28px] text-[#3B3F45]">{text}</p>
+
+            <div className="mt-auto pt-[25px]">
+              <Button variant="outlineDark" href="#valuation">{button}</Button>
+            </div>
+          </div>
+        </SwiperSlide>
+      ))}
+    </Swiper>
+
+    {/* Faded edges (desktop only, where 4 cards are visible) */}
+   {/* Smooth faded edges */}
+<div className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-[18%] bg-gradient-to-r from-[#F3F3F3] via-[#F3F3F3]/60 to-transparent min-[1440px]:block" />
+
+<div className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-[18%] bg-gradient-to-l from-[#F3F3F3] via-[#F3F3F3]/60 to-transparent min-[1440px]:block" />
+ </div>
+</Section>
+
+
+      <Section className="pb-[110px]">
         <SectionTitle center tag="Popular models" title="The ranges and models we search for most" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {models.map((m) => <ImageCard key={m.title} {...m} />)}
+          {models.map((m) => <ImageCard 
+           imageClassName="h-[220px] w-[300px]"
+           key={m.title} {...m} />)}
         </div>
       </Section>
 

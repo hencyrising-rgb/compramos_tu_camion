@@ -1,32 +1,165 @@
-
 import {
+  useEffect,
+  useRef,
   useState,
   type ChangeEvent,
-  type FormEvent,
   type DragEvent,
+  type FormEvent,
+  type KeyboardEvent,
 } from "react";
-import { CloudUpload, Import, Info, ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  CloudUpload,
+  Info,
+  Search,
+  X,
+} from "lucide-react";
 import Button from "./Button";
 
-type ChangeEv =
-  | ChangeEvent<HTMLInputElement>
-  | ChangeEvent<HTMLSelectElement>
-  | ChangeEvent<HTMLTextAreaElement>;
+/* -------------------------------------------------------------------------- */
+/*  Constants                                                                 */
+/* -------------------------------------------------------------------------- */
+
+const MAX_PHOTOS = 10;
+const MAX_PHOTO_SIZE = 5 * 1024 * 1024; // 5MB each (10 x 5MB = 50MB total)
+const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+// Fields that accept digits only
+const NUMERIC_FIELDS = ["mileage", "phone", "minimum_price"];
+
+const thisYear = new Date().getFullYear();
+const years = Array.from({ length: 30 }, (_, i) => String(thisYear - i));
+
+const makes = [
+  "Volvo",
+  "Scania",
+  "MAN",
+  "Mercedes-Benz",
+  "DAF",
+  "Iveco",
+  "Renault Trucks",
+  "Ford Trucks",
+  "Volkswagen",
+  "Isuzu",
+  "Mitsubishi Fuso",
+  "Hino",
+  "Nissan",
+  "Pegaso",
+  "Kenworth",
+  "Peterbilt",
+  "Freightliner",
+  "Other",
+];
+
+// Spanish cities only (provincial capitals + the biggest cities)
+const cities = [
+  "A Coruña",
+  "Albacete",
+  "Alcalá de Henares",
+  "Alcorcón",
+  "Alicante",
+  "Almería",
+  "Ávila",
+  "Badajoz",
+  "Badalona",
+  "Barcelona",
+  "Bilbao",
+  "Burgos",
+  "Cáceres",
+  "Cádiz",
+  "Cartagena",
+  "Castellón de la Plana",
+  "Ceuta",
+  "Ciudad Real",
+  "Córdoba",
+  "Cuenca",
+  "Elche",
+  "Fuenlabrada",
+  "Getafe",
+  "Gijón",
+  "Girona",
+  "Granada",
+  "Guadalajara",
+  "Huelva",
+  "Huesca",
+  "Jaén",
+  "Jerez de la Frontera",
+  "L'Hospitalet de Llobregat",
+  "Las Palmas de Gran Canaria",
+  "Leganés",
+  "León",
+  "Lleida",
+  "Logroño",
+  "Lugo",
+  "Madrid",
+  "Málaga",
+  "Marbella",
+  "Melilla",
+  "Móstoles",
+  "Murcia",
+  "Ourense",
+  "Oviedo",
+  "Palencia",
+  "Palma",
+  "Pamplona",
+  "Pontevedra",
+  "Sabadell",
+  "Salamanca",
+  "San Cristóbal de La Laguna",
+  "San Sebastián",
+  "Santa Cruz de Tenerife",
+  "Santander",
+  "Segovia",
+  "Sevilla",
+  "Soria",
+  "Tarragona",
+  "Terrassa",
+  "Teruel",
+  "Toledo",
+  "Valencia",
+  "Valladolid",
+  "Vigo",
+  "Vitoria-Gasteiz",
+  "Zamora",
+  "Zaragoza",
+].sort((a, b) => a.localeCompare(b, "es"));
+
+// Lowercase + strip accents so "malaga" matches "Málaga"
+const normalize = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/* -------------------------------------------------------------------------- */
+/*  Shared styles                                                             */
+/* -------------------------------------------------------------------------- */
+
+const inputClass =
+  "h-[47px] w-full rounded-[10px] border border-[#E1E5EB] bg-white px-[15px] text-[12px] text-dark outline-none placeholder:text-[#8293AA] focus:border-primary";
+
+const labelClass =
+  "block text-[12px] leading-[14px] font-medium text-navy";
+
+const errorClass = "mt-1 text-[11px] leading-4 text-red-500";
+
+/* -------------------------------------------------------------------------- */
+/*  Text input                                                                */
+/* -------------------------------------------------------------------------- */
 
 type FieldProps = {
   label: string;
   name: string;
   value: string;
-  onChange: (e: ChangeEv) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
-  options?: string[];
   type?: string;
+  inputMode?: "text" | "numeric" | "tel" | "email";
+  maxLength?: number;
   error?: string;
   required?: boolean;
 };
-
-const inputClass =
-  "mt-[10px] p-[15px] w-full rounded-md border border-[#E1E5EB] bg-white px-3 text-[12px] leading-[12px] text-dark outline-none placeholder:text-[#8293AA] focus:border-primary";
 
 function Field({
   label,
@@ -34,124 +167,307 @@ function Field({
   value,
   onChange,
   placeholder,
-  options,
   type = "text",
+  inputMode,
+  maxLength,
   error,
   required = true,
 }: FieldProps) {
   return (
     <div>
-      <label
-        htmlFor={name}
-        className="block text-[12px] leading-[14px] font-medium text-navy"
-      >
+      <label htmlFor={name} className={labelClass}>
         {label}
-        {required && (
-          <span className="ml-0.5 text-[#F17612]">*</span>
-        )}
+        {required && <span className="ml-0.5 text-[#F17612]">*</span>}
       </label>
 
-      {options ? (
-        <select
-          id={name}
-          name={name}
-          value={value}
-          onChange={onChange}
-          className={`${inputClass} cursor-pointer ${
-            error ? "border-red-500" : ""
-          }`}
-        >
-          <option value="" disabled>
-            Select option
-          </option>
+      <input
+        id={name}
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        inputMode={inputMode}
+        maxLength={maxLength}
+        className={`${inputClass} mt-2 ${error ? "border-red-500" : ""}`}
+      />
 
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      ) : (
-        <input
-          id={name}
-          type={type}
-          name={name}
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          className={`${inputClass} ${
-            error ? "border-red-500" : ""
-          }`}
-        />
-      )}
-
-      {error && (
-        <p className="mt-1 text-[11px] leading-4 text-red-500">
-          {error}
-        </p>
-      )}
+      {error && <p className={errorClass}>{error}</p>}
     </div>
   );
 }
 
-const thisYear = new Date().getFullYear();
+/* -------------------------------------------------------------------------- */
+/*  Custom dropdown (optional search)                                         */
+/* -------------------------------------------------------------------------- */
 
-const years = Array.from({ length: 30 }, (_, i) =>
-  String(thisYear - i)
-);
+type SelectFieldProps = {
+  label: string;
+  name: string;
+  value: string;
+  options: string[];
+  onSelect: (name: string, value: string) => void;
+  placeholder?: string;
+  searchable?: boolean;
+  searchPlaceholder?: string;
+  error?: string;
+  required?: boolean;
+};
 
-// Replace with your actual city list/API options.
-const cities = [
-  "Madrid",
-  "Barcelona",
-  "Valencia",
-  "Sevilla",
-  "Zaragoza",
-  "Málaga",
-  "Murcia",
-  "Bilbao",
-];
+function SelectField({
+  label,
+  name,
+  value,
+  options,
+  onSelect,
+  placeholder = "Select option",
+  searchable = false,
+  searchPlaceholder = "Search...",
+  error,
+  required = true,
+}: SelectFieldProps) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const filtered = options.filter((o) =>
+    normalize(o).includes(normalize(query.trim()))
+  );
+
+  const openMenu = () => {
+    setQuery("");
+    setActive(Math.max(options.indexOf(value), 0));
+    setOpen(true);
+  };
+
+  const closeMenu = () => {
+    setOpen(false);
+    setQuery("");
+  };
+
+  const choose = (option: string) => {
+    onSelect(name, option);
+    closeMenu();
+  };
+
+  // Close when clicking outside
+  useEffect(() => {
+    if (!open) return;
+
+    const onMouseDown = (e: MouseEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+        setQuery("");
+      }
+    };
+
+    document.addEventListener("mousedown", onMouseDown);
+    return () => document.removeEventListener("mousedown", onMouseDown);
+  }, [open]);
+
+  // Focus the search box when the menu opens
+  useEffect(() => {
+    if (open && searchable) searchRef.current?.focus();
+  }, [open, searchable]);
+
+  // Keep the active option visible
+  useEffect(() => {
+    if (!open) return;
+
+    listRef.current
+      ?.querySelector<HTMLElement>(`[data-index="${active}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!open) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        openMenu();
+      }
+      return;
+    }
+
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        setActive((i) => Math.min(i + 1, filtered.length - 1));
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        setActive((i) => Math.max(i - 1, 0));
+        break;
+      case "Enter":
+        e.preventDefault();
+        if (filtered[active]) choose(filtered[active]);
+        break;
+      case "Escape":
+      case "Tab":
+        closeMenu();
+        break;
+    }
+  };
+
+  return (
+    <div ref={wrapRef} onKeyDown={handleKeyDown}>
+      <label htmlFor={name} className={labelClass}>
+        {label}
+        {required && <span className="ml-0.5 text-[#F17612]">*</span>}
+      </label>
+
+      <div className="relative mt-2">
+        {/* Trigger */}
+        <button
+          id={name}
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          onClick={() => (open ? closeMenu() : openMenu())}
+          className={`${inputClass} flex cursor-pointer items-center justify-between gap-2 text-left ${
+            error ? "border-red-500" : ""
+          } ${open ? "border-primary" : ""}`}
+        >
+          <span
+            className={`truncate ${value ? "text-dark" : "text-[#8293AA]"}`}
+          >
+            {value || placeholder}
+          </span>
+
+          {open ? (
+            <ChevronUp size={16} strokeWidth={1.5} className="shrink-0 text-primary" />
+          ) : (
+            <ChevronDown size={16} strokeWidth={1.5} className="shrink-0 text-[#6B7280]" />
+          )}
+        </button>
+
+        {/* Menu */}
+        {open && (
+          <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-xl border border-[#E1E5EB] bg-white shadow-[0_10px_30px_rgba(16,24,40,0.12)]">
+            {searchable && (
+              <div className="flex items-center gap-2 border-b border-[#E1E5EB] px-3.5 py-3">
+                <Search size={14} strokeWidth={1.5} className="shrink-0 text-[#8293AA]" />
+                <input
+                  ref={searchRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setActive(0);
+                  }}
+                  placeholder={searchPlaceholder}
+                  className="w-full bg-transparent text-[12px] text-dark outline-none placeholder:text-[#8293AA]"
+                />
+              </div>
+            )}
+
+            <ul
+              ref={listRef}
+              role="listbox"
+              className="max-h-[220px] overflow-y-auto p-1.5 [scrollbar-color:#C4C9D2_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-[6px] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#C4C9D2]"
+            >
+              {filtered.length === 0 && (
+                <li className="px-3 py-4 text-center text-[12px] text-[#8293AA]">
+                  No results found
+                </li>
+              )}
+
+              {filtered.map((option, index) => {
+                const selected = option === value;
+
+                return (
+                  <li
+                    key={option}
+                    role="option"
+                    aria-selected={selected}
+                    data-index={index}
+                    onClick={() => choose(option)}
+                    className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[12px] leading-[14px] ${
+                      selected
+                        ? "bg-primary/10 font-medium text-primary"
+                        : index === active
+                          ? "bg-[#F5F6F8] text-dark"
+                          : "text-dark hover:bg-[#F5F6F8]"
+                    }`}
+                  >
+                    <span className="truncate">{option}</span>
+                    {selected && (
+                      <Check size={14} strokeWidth={2} className="shrink-0" />
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {error && <p className={errorClass}>{error}</p>}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Form                                                                      */
+/* -------------------------------------------------------------------------- */
+
+type Photo = {
+  id: string;
+  file: File;
+  url: string;
+};
 
 export default function ValuationForm() {
+  const navigate = useNavigate();
+
   const [step, setStep] = useState(1);
-  const [done, setDone] = useState(false);
 
   const [data, setData] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const [photo, setPhoto] = useState<File | null>(null);
+  const [photos, setPhotos] = useState<Photo[]>([]);
   const [photoError, setPhotoError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
 
+  const photosRef = useRef<Photo[]>([]);
+
   const v = (name: string) => data[name] ?? "";
 
-  // Handle input changes
-  const handleChange = (e: ChangeEv) => {
-    const { name, value } = e.target;
+  // Revoke preview URLs on unmount
+  useEffect(() => {
+    photosRef.current = photos;
+  }, [photos]);
 
-    setData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+  useEffect(() => {
+    return () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url));
+  }, []);
 
-    setErrors((prev) => ({
-      ...prev,
-      [name]: "",
-    }));
+  /* ----------------------------- field handlers ---------------------------- */
+
+  const setField = (name: string, value: string) => {
+    setData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
   };
 
-  // Validate current step
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+
+    // Digits only for km / phone / price
+    setField(
+      name,
+      NUMERIC_FIELDS.includes(name) ? value.replace(/\D/g, "") : value
+    );
+  };
+
+  /* ------------------------------- validation ------------------------------ */
+
   const validateStep = () => {
     const requiredFields =
       step === 1
-        ? [
-            "make",
-            "model",
-            "year",
-            "mileage",
-            "transmission",
-            "tipper",
-          ]
+        ? ["make", "model", "year", "mileage", "transmission", "tipper"]
         : ["name", "email", "phone", "city"];
 
     const newErrors: Record<string, string> = {};
@@ -162,7 +478,6 @@ export default function ValuationForm() {
       }
     });
 
-    // Email validation
     if (step === 2 && v("email").trim()) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -171,47 +486,102 @@ export default function ValuationForm() {
       }
     }
 
-    // Phone validation
     if (step === 2 && v("phone").trim()) {
-      const phoneDigits = v("phone").replace(/\D/g, "");
-
-      if (phoneDigits.length < 8) {
+      if (v("phone").length < 8) {
         newErrors.phone = "Please enter a valid phone number.";
       }
     }
 
+    let photosValid = true;
+
+    if (step === 2 && photos.length === 0) {
+      setPhotoError("Please upload at least one photo.");
+      photosValid = false;
+    }
+
     setErrors(newErrors);
 
-    return Object.keys(newErrors).length === 0;
+    return Object.keys(newErrors).length === 0 && photosValid;
   };
 
-  // Handle photo upload
-  const handlePhoto = (file?: File) => {
-    if (!file) return;
+  /* --------------------------------- photos -------------------------------- */
 
-    if (!["image/jpeg", "image/png"].includes(file.type)) {
-      setPhotoError("Please upload a JPG or PNG image.");
-      return;
+  const addPhotos = (fileList: FileList | File[] | null) => {
+    const files = Array.from(fileList ?? []);
+    if (files.length === 0) return;
+
+    let error = "";
+    const valid: File[] = [];
+
+    for (const file of files) {
+      if (!ACCEPTED_TYPES.includes(file.type)) {
+        if (!error) error = "Only JPG, PNG or WEBP images are allowed.";
+        continue;
+      }
+
+      if (file.size > MAX_PHOTO_SIZE) {
+        if (!error) error = "Each photo must be 5MB or less.";
+        continue;
+      }
+
+      valid.push(file);
     }
 
-    if (file.size > 50 * 1024 * 1024) {
-      setPhotoError("Maximum file size is 50MB.");
-      return;
+    const slotsLeft = Math.max(MAX_PHOTOS - photos.length, 0);
+
+    if (valid.length > slotsLeft) {
+      error = `You can upload a maximum of ${MAX_PHOTOS} photos.`;
     }
 
-    setPhoto(file);
+    const accepted = valid.slice(0, slotsLeft);
+
+    if (accepted.length > 0) {
+      setPhotos((prev) => [
+        ...prev,
+        ...accepted.map((file) => ({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          file,
+          url: URL.createObjectURL(file),
+        })),
+      ]);
+    }
+
+    setPhotoError(error);
+  };
+
+  const removePhoto = (id: string) => {
+    const photo = photos.find((p) => p.id === id);
+    if (photo) URL.revokeObjectURL(photo.url);
+
+    setPhotos((prev) => prev.filter((p) => p.id !== id));
     setPhotoError("");
   };
 
-  // Handle drag and drop
-  const handleDrop = (e: DragEvent<HTMLDivElement>) => {
+  const handleDrop = (e: DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     setIsDragging(false);
-
-    handlePhoto(e.dataTransfer.files[0]);
+    addPhotos(e.dataTransfer.files);
   };
 
-  // Form submission
+  const totalMB = (
+    photos.reduce((sum, p) => sum + p.file.size, 0) /
+    (1024 * 1024)
+  ).toFixed(1);
+
+  /* ------------------------------- navigation ------------------------------ */
+
+  const goToStep1 = () => {
+    setStep(1);
+    setErrors({});
+    setPhotoError("");
+  };
+
+  // Clicking the 2nd dot validates step 1 first
+  const goToStep2 = () => {
+    if (step === 2) return;
+    if (validateStep()) setStep(2);
+  };
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -228,37 +598,23 @@ export default function ValuationForm() {
       formData.append(key, value);
     });
 
-    if (photo) {
-      formData.append("photo", photo);
-    }
+    photos.forEach((p) => formData.append("photos", p.file));
 
     console.log("Valuation Form Data:", formData);
 
-    // TODO: Send formData to your API.
-    setDone(true);
+    // TODO: Send formData to your API, then navigate on success.
+    navigate("/thank-you");
   };
 
-  if (done) {
-    return (
-      <div className="rounded-2xl bg-white p-8 text-center shadow-lg">
-        <h3 className="text-lg font-semibold text-navy">
-          Thank you!
-        </h3>
-
-        <p className="mt-2 text-sm text-gray">
-          Our team will review your details and contact you soon.
-        </p>
-      </div>
-    );
-  }
+  /* --------------------------------- render -------------------------------- */
 
   return (
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-white p-6 shadow-lg md:p-7"
+      className="rounded-2xl bg-white px-5 py-8 shadow-lg md:px-[30px] md:py-[55px]"
     >
-      {/* Step Header */}
+      {/* Step header */}
       <div className="flex items-center justify-between">
         <span className="rounded-full bg-[#F176120D] px-[15px] py-[10px] text-[14px] leading-[14px] font-medium uppercase tracking-wide text-primary">
           <span className="mr-1.5">•</span>
@@ -266,14 +622,20 @@ export default function ValuationForm() {
         </span>
 
         <div className="flex gap-[10px]">
-          <span
-            className={`h-[12px] w-[25px] rounded-[60px] ${
+          <button
+            type="button"
+            aria-label="Go to step 1"
+            onClick={goToStep1}
+            className={`h-[12px] w-[25px] cursor-pointer rounded-full transition-colors ${
               step === 1 ? "bg-primary" : "bg-[#E7E7E8]"
             }`}
           />
 
-          <span
-            className={`h-[12px] w-[25px] rounded-full ${
+          <button
+            type="button"
+            aria-label="Go to step 2"
+            onClick={goToStep2}
+            className={`h-[12px] w-[25px] cursor-pointer rounded-full transition-colors ${
               step === 2 ? "bg-primary" : "bg-[#E7E7E8]"
             }`}
           />
@@ -281,20 +643,40 @@ export default function ValuationForm() {
       </div>
 
       {/* Heading */}
-      <h3 className="mt-[15px] text-[26px] leading-[26px] font-semibold text-navy">
-        {step === 1 ? "Truck Details" : "Contact Details"}
-      </h3>
+      <div className="mt-[15px] flex items-center justify-between gap-3">
+        <h3 className="text-[26px] leading-[32px] font-semibold text-navy">
+          {step === 1 ? "Truck Details" : "Contact Details"}
+        </h3>
 
-      {/* Form Fields */}
-      <div className="mt-[40px] grid grid-cols-1 gap-x-[20px] gap-y-[21px] sm:grid-cols-2">
+        {step === 2 && (
+          <button
+            type="button"
+            onClick={goToStep1}
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1 text-[11px] leading-[14px] font-medium text-primary hover:underline"
+          >
+            <ArrowLeft size={12} strokeWidth={1.5} />
+            Back to step 1
+          </button>
+        )}
+      </div>
+
+      {/* Fields */}
+      <div
+        className={`grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 ${
+          step === 1 ? "mt-[45px]" : "mt-6"
+        }`}
+      >
         {step === 1 ? (
           <>
-            <Field
+            <SelectField
               label="Make"
               name="make"
               value={v("make")}
-              onChange={handleChange}
-              placeholder="Enter truck brand (e.g. Volvo, Scania)"
+              onSelect={setField}
+              options={makes}
+              placeholder="Select make"
+              searchable
+              searchPlaceholder="Search make..."
               error={errors.make}
             />
 
@@ -307,12 +689,15 @@ export default function ValuationForm() {
               error={errors.model}
             />
 
-            <Field
-              label="Registration Year"
+            <SelectField
+              label="Year of registration"
               name="year"
               value={v("year")}
-              onChange={handleChange}
+              onSelect={setField}
               options={years}
+              placeholder="Select year"
+              searchable
+              searchPlaceholder="Search year..."
               error={errors.year}
             />
 
@@ -321,31 +706,31 @@ export default function ValuationForm() {
               name="mileage"
               value={v("mileage")}
               onChange={handleChange}
-              placeholder="e.g. 150,000 km"
+              placeholder="e.g. 150000"
+              inputMode="numeric"
               error={errors.mileage}
             />
 
-            <Field
+            <SelectField
               label="Transmission"
               name="transmission"
               value={v("transmission")}
-              onChange={handleChange}
+              onSelect={setField}
               options={["Manual", "Automatic"]}
               error={errors.transmission}
             />
 
-            <Field
-              label="Basculante (Tipper)"
+            <SelectField
+              label="Tipper"
               name="tipper"
               value={v("tipper")}
-              onChange={handleChange}
+              onSelect={setField}
               options={["Yes", "No"]}
               error={errors.tipper}
             />
           </>
         ) : (
           <>
-            {/* Full Name */}
             <div className="sm:col-span-2">
               <Field
                 label="Full name"
@@ -357,7 +742,6 @@ export default function ValuationForm() {
               />
             </div>
 
-            {/* Email */}
             <Field
               label="Email"
               name="email"
@@ -368,35 +752,37 @@ export default function ValuationForm() {
               error={errors.email}
             />
 
-            {/* Phone */}
             <Field
-              label="Phone Number"
+              label="Phone number"
               name="phone"
               value={v("phone")}
               onChange={handleChange}
               placeholder="Enter your phone number"
               type="tel"
+              inputMode="numeric"
+              maxLength={15}
               error={errors.phone}
             />
 
-            {/* City */}
-            <Field
+            <SelectField
               label="City"
               name="city"
               value={v("city")}
-              onChange={handleChange}
+              onSelect={setField}
               options={cities}
+              placeholder="Select your city"
+              searchable
+              searchPlaceholder="Search city..."
               error={errors.city}
             />
 
-            {/* Minimum Price */}
+            {/* Minimum price */}
             <div>
               <label
                 htmlFor="minimum_price"
-                className="flex items-center gap-1.5 text-xs font-medium text-navy"
+                className={`${labelClass} flex items-center gap-1.5`}
               >
                 Minimum price
-
                 <span title="Enter the minimum price you expect for your truck.">
                   <Info size={12} className="text-[#999999]" />
                 </span>
@@ -404,85 +790,107 @@ export default function ValuationForm() {
 
               <input
                 id="minimum_price"
-                type="number"
+                type="text"
+                inputMode="numeric"
                 name="minimum_price"
                 value={v("minimum_price")}
                 onChange={handleChange}
-                placeholder="Enter minimum price"
-                className={inputClass}
+                placeholder="e.g. 25000"
+                className={`${inputClass} mt-2`}
               />
             </div>
 
-            {/* Photo Upload */}
+            {/* Photo upload */}
             <div>
-              <label className="block text-xs font-medium text-navy">
+              <label htmlFor="truck-photo" className={labelClass}>
                 Photo upload
+                <span className="ml-0.5 text-[#F17612]">*</span>
               </label>
 
               <div
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setIsDragging(true);
-                }}
-                onDragLeave={() => setIsDragging(false)}
-                onDrop={handleDrop}
-                className={`mt-2 flex h-[170px] flex-col items-center justify-center rounded-lg border p-2 ${
-                  photoError
-                    ? "border-red-500"
-                    : "border-[#E1E5EB]"
-                } ${
-                  isDragging ? "bg-primary/5" : "bg-white"
+                className={`mt-2 flex h-[275px] flex-col gap-3 rounded-[10px] border bg-white p-2.5 ${
+                  photoError ? "border-red-500" : "border-[#E1E5EB]"
                 }`}
               >
                 <label
                   htmlFor="truck-photo"
-                  className="flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-[#D0D0D0] bg-[#F3F3F3] px-2 text-center"
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setIsDragging(true);
+                  }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={handleDrop}
+                  className={`flex min-h-0 flex-1 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-2 text-center transition-colors ${
+                    isDragging
+                      ? "border-primary bg-primary/5"
+                      : "border-[#D0D0D0] bg-[#F3F3F3]"
+                  }`}
                 >
                   <CloudUpload
-                    size={21}
+                    size={22}
                     strokeWidth={1.5}
                     className="text-[#777777]"
                   />
 
-                  <span className="mt-2 max-w-full truncate text-[11px] font-medium text-dark">
-                    {photo
-                      ? photo.name
-                      : "Choose a file or drag & drop it here"}
+                  <span className="mt-2 max-w-full text-[12px] leading-[16px] font-semibold text-dark">
+                    {photos.length > 0
+                      ? `${photos.length}/${MAX_PHOTOS} photos selected (${totalMB} MB)`
+                      : "Choose files or drag & drop them here"}
                   </span>
 
-                  <span className="mt-1 text-[9px] text-[#999999]">
-                    JPEG, and PNG formats, up to 50MB
+                  <span className="mt-1 max-w-[260px] text-[10px] leading-[14px] text-[#999999]">
+                    Up to 10 photos, max 5MB each (total 50MB) - JPG, PNG, WEBP
                   </span>
 
-                  <span className="mt-3 rounded-full border border-primary px-3 py-1 text-[10px] font-medium text-primary">
-                    Browse File
+                  <span className="mt-3 rounded-full border border-primary px-4 py-1.5 text-[11px] leading-[14px] font-medium text-primary">
+                    {photos.length > 0
+                      ? `Add more photos (${photos.length}/${MAX_PHOTOS})`
+                      : "Browse Files"}
                   </span>
 
                   <input
                     id="truck-photo"
                     type="file"
-                    accept="image/jpeg,image/png"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp"
                     className="hidden"
-                    onChange={(e) =>
-                      handlePhoto(e.target.files?.[0])
-                    }
+                    onChange={(e) => {
+                      addPhotos(e.target.files);
+                      e.target.value = ""; // allow re-selecting the same file
+                    }}
                   />
                 </label>
+
+                {photos.length > 0 && (
+                  <div className="grid shrink-0 grid-cols-5 gap-2">
+                    {photos.map((photo) => (
+                      <div key={photo.id} className="relative aspect-square">
+                        <img
+                          src={photo.url}
+                          alt={photo.file.name}
+                          className="size-full rounded-md border border-[#E1E5EB] object-cover"
+                        />
+
+                        <button
+                          type="button"
+                          aria-label={`Remove ${photo.file.name}`}
+                          onClick={() => removePhoto(photo.id)}
+                          className="absolute -right-1 -top-1 flex size-4 cursor-pointer items-center justify-center rounded-full bg-[#333333] text-white"
+                        >
+                          <X size={10} strokeWidth={2.5} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              {photoError && (
-                <p className="mt-1 text-[11px] leading-4 text-red-500">
-                  {photoError}
-                </p>
-              )}
+              {photoError && <p className={errorClass}>{photoError}</p>}
             </div>
 
             {/* Damages */}
             <div>
-              <label
-                htmlFor="damages"
-                className="block text-xs font-medium text-navy"
-              >
+              <label htmlFor="damages" className={labelClass}>
                 Any damages?
               </label>
 
@@ -492,28 +900,15 @@ export default function ValuationForm() {
                 value={v("damages")}
                 onChange={handleChange}
                 placeholder="Provide an explanation for the damage."
-                className="mt-2 h-[170px] w-full resize-y rounded-md border border-[#E1E5EB] bg-white px-3 py-3 text-xs text-dark outline-none placeholder:text-[#8293AA] focus:border-primary"
+                className="mt-2 h-[275px] w-full resize-none rounded-[10px] border border-[#E1E5EB] bg-white p-[15px] text-[12px] text-dark outline-none placeholder:text-[#8293AA] focus:border-primary"
               />
             </div>
           </>
         )}
       </div>
 
-      {/* Buttons */}
-      <div className="mt-8 flex justify-center gap-3">
-        {step === 2 && (
-          <Button
-            type="button"
-            variant="outlineDark"
-            onClick={() => {
-              setStep(1);
-              setErrors({});
-            }}
-          >
-           <ArrowLeft strokeWidth={1.25} />
-          </Button>
-        )}
-
+      {/* Button */}
+      <div className="mt-[35px] flex justify-center">
         <Button type="submit">
           {step === 1 ? "Next Step" : "Request My Valuation"}
         </Button>

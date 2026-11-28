@@ -6,6 +6,7 @@ import Button from "./Button";
 export type Feature = {
   icon?: LucideIcon;
   image?: string;
+  iconColor?: string;
   title: string;
   text: string;
   button?: string;
@@ -40,25 +41,24 @@ export default function FeatureGrid({
         cols === 4 ? "lg:[&>div:nth-child(even)]:mt-10" : ""
       }`}
     >
-      {items.map(({ icon, image, title, text, button }, index) => (
+      {items.map(({ icon, image, iconColor, title, text, button }, index) => (
         <div
           key={title}
           className={`flex flex-col items-start ${cardClass[variant]}`}
         >
           {/* Icon or Image */}
-<IconBox
-  icon={icon}
-  image={image}
-  className={
-    variant === "plain"
-      ? `mb-4 size-[58px] rounded-xl bg-[#F3F3F3] border-2 border-[#E7E7E8] ${
-          index % 2 === 0 ? "text-primary" : "text-navy"
-        }`
-      : variant === "white"
-        ? "size-[48px] bg-[#E7E7E8]"
-        : "size-[58px] bg-white"
-  }
-/>
+          <IconBox
+            icon={icon}
+            image={image}
+            iconColor={iconColor || (index % 2 === 0 ? "#F17612" : "#092B55")}
+            className={
+              variant === "plain"
+                ? "mb-4 size-[58px] rounded-xl bg-[#F3F3F3] border-2 border-[#E7E7E8]"
+                : variant === "white"
+                  ? "size-[48px] bg-[#E7E7E8]"
+                  : "size-[58px] bg-white"
+            }
+          />
 
           {/* Title */}
           <h3
@@ -92,11 +92,10 @@ export default function FeatureGrid({
               {button}
             </Button>
           )}
-
-          {/* Orange Bottom Line */}
-          {variant === "plain" && (
-            <span className="mt-5 block h-[2px] w-8 bg-primary" />
-          )}
+{/* Orange Bottom Line */}
+{variant === "plain" && cols === 4 && (
+  <span className="mt-5 block h-[2px] w-8 bg-primary" />
+)}
         </div>
       ))}
     </div>

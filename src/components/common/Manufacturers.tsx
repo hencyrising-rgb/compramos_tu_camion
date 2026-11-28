@@ -1,18 +1,48 @@
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+
 import Section from "./Section";
 import SectionTitle from "./SectionTitle";
 import { brands } from "../../data/common";
 
 export default function Manufacturers({ text }: { text?: string }) {
+  // Repeat the brands so there are enough slides to loop and scroll
+  const slides = [...brands, ...brands];
+
   return (
     <Section>
       <SectionTitle center tag="Manufacturers" title="We Buy Trucks From Leading Manufacturers" text={text} />
-      <div className="grid grid-cols-2 gap-[16px] sm:grid-cols-4 lg:grid-cols-7">
-        {brands.map(({ name, logo }) => (
-          <div key={name} className="flex h-[142px] items-center justify-center rounded-xl border border-border bg-white p-4">
-            <img src={logo} alt={name} className="max-h-[80px] object-contain grayscale" />
-          </div>
+
+      <Swiper
+        modules={[Autoplay, Pagination]}
+        loop
+        speed={700}
+        autoplay={{
+          delay: 2500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
+        slidesPerView={2}
+        spaceBetween={16}
+        breakpoints={{
+          640: { slidesPerView: 4, spaceBetween: 16 },
+          1024: { slidesPerView: 7, spaceBetween: 16 },
+        }}
+        pagination={{ el: ".manufacturers-pagination", clickable: true }}
+      >
+        {slides.map(({ name, logo }, index) => (
+          <SwiperSlide key={`${name}-${index}`}>
+            <div className="flex h-[142px] items-center justify-center rounded-xl border border-border bg-white p-4">
+              <img src={logo} alt={name} className="max-h-[80px] object-contain grayscale" />
+            </div>
+          </SwiperSlide>
         ))}
-      </div>
+      </Swiper>
+
+      {/* Pagination dots */}
+      <div className="manufacturers-pagination mt-[20px] flex items-center justify-center gap-[6px] [&_.swiper-pagination-bullet]:m-0 [&_.swiper-pagination-bullet]:size-2 [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:bg-[#D9DEE5] [&_.swiper-pagination-bullet]:opacity-100 [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet-active]:w-4 [&_.swiper-pagination-bullet-active]:bg-primary" />
     </Section>
   );
 }

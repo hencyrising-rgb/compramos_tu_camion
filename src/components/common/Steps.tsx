@@ -2,7 +2,7 @@
 import type { LucideIcon } from "lucide-react";
 import IconBox from "./IconBox";
 
-type Step = {
+export type Step = {
   icon?: LucideIcon;
   image?: string;
   title: string;
@@ -24,16 +24,16 @@ export default function Steps({ items, cols = 3 }: Props) {
           : "sm:grid-cols-2 lg:grid-cols-3"
       }`}
     >
-    <div className="absolute left-[12%] right-[12%] top-[28px] z-0 hidden h-px bg-[linear-gradient(90deg,rgba(241,118,18,0)_0%,#F17612_50%,rgba(241,118,18,0)_100%)] lg:block" />
+      <div className="absolute left-[12%] right-[12%] top-[28px] z-0 hidden h-px bg-[linear-gradient(90deg,rgba(241,118,18,0)_0%,#F17612_50%,rgba(241,118,18,0)_100%)] lg:block" />
 
       {items.map(({ icon, image, title, text }) => (
         <div key={title} className="relative text-center">
           <IconBox
-  icon={icon}
-  image={image}
-  className="relative z-10 mx-auto size-[58px] rounded-xl border border-[#E7E7E8] bg-[#F5F5F5]"
-  imageClassName="size-[28px]"
-/>
+            icon={icon}
+            image={image}
+            className="relative z-10 mx-auto size-[58px] rounded-xl border border-[#E7E7E8] bg-[#F5F5F5]"
+            imageClassName="size-[28px]"
+          />
 
           <h3 className="mt-4 text-[20px] font-semibold text-dark">
             {title}
