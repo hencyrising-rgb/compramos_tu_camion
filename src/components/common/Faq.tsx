@@ -25,7 +25,7 @@ export default function Faq({ items }: { items: FaqItem[] }) {
                 className="flex w-full items-center justify-between gap-4 py-[20px] text-left text-[16px] leading-[16px] font-medium text-[#3B3F45]"
               >
                 {q}
-                {open === i ? <Minus size={14} /> : <Plus size={14} />}
+                {open === i ? <Minus size={14} color="#F17612" /> : <Plus size={14} color="#9D9FA2" />}
               </button>
               {open === i && <p className="pb-4 text-[14px] leading-[22px] text-gray">{a}</p>}
             </div>

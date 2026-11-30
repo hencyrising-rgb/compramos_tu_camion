@@ -24,11 +24,11 @@ export default function IconBox({
         <img
           src={image}
           alt="Icon"
-          className={`size-[28px] object-contain ${imageClassName}`}
+          className={`size-[24px] object-contain ${imageClassName}`}
         />
       ) : Icon ? (
         <Icon
-          size={28}
+          size={24}
           color={iconColor}
           strokeWidth={1.25}
         />

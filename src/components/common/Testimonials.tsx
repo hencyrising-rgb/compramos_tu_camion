@@ -88,7 +88,7 @@ export default function Testimonials({ text }: { text?: string }) {
       </Swiper>
 
       {/* Pagination Dots */}
-      <div className="testimonial-pagination mt-[20px] flex items-center justify-center gap-[6px] [&_.swiper-pagination-bullet]:m-0 [&_.swiper-pagination-bullet]:size-2 [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:bg-[#D9DEE5] [&_.swiper-pagination-bullet]:opacity-100 [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet-active]:w-4 [&_.swiper-pagination-bullet-active]:bg-primary" />
+      <div className="testimonial-pagination mt-[20px] flex items-center justify-center gap-1 [&_.swiper-pagination-bullet]:m-0 [&_.swiper-pagination-bullet]:size-[6px] [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:bg-[#D9DEE5] [&_.swiper-pagination-bullet]:opacity-100 [&_.swiper-pagination-bullet]:transition-all [&_.swiper-pagination-bullet-active]:w-[10px] [&_.swiper-pagination-bullet-active]:bg-primary" />
     </Section>
   );
 }

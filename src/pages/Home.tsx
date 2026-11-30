@@ -27,18 +27,11 @@ import Recent from "../assets/recent.png";
 import Recent2 from "../assets/recent2.png";
 import Recent3 from "../assets/recent3.png";
 import Recent4 from "../assets/recent4.png";
-import category from "../assets/category.png";
-import category2 from "../assets/category2.png";
-import category3 from "../assets/category3.png";
-import category4 from "../assets/category4.png";
-import category5 from "../assets/category5.png";
-import category6 from "../assets/category6.png";
-import category7 from "../assets/category7.png";
-import category8 from "../assets/category8.png";
 import Container from "../assets/Container (1).png";
 import Container2 from "../assets/Container (2).png";
 import Container3 from "../assets/Container (3).png";
 import Bg from "../assets/bg2.png";
+import { truckCategories } from "../data/common";
 
 
 const situations = [
@@ -119,16 +112,6 @@ const recent = [
   },
 ];
 
-const types = [
-  { image: category, title: "Tractor Units" },
-  { image: category2, title: "Rigid Trucks" },
-  { image: category3, title: "Refrigerated Trucks" },
-  { image: category4, title: "Tipper Trucks" },
-  { image: category5, title: "Crane Trucks" },
-  { image: category6, title: "Flatbed Trucks" },
-  { image: category7, title: "Tanker Trucks" },
-  { image: category8, title: "Other Commercial" },
-];
 const help = [
   {
     image: Container,
@@ -148,26 +131,30 @@ const help = [
 ];
 
 const faqs = [
-  { q: "How can I sell my used truck?", a: "You can start by filling in our free online valuation form or calling our team directly. Share the details of your vehicle and we will guide you through the next steps." },
+  { q: "How can I sell my used truck?", a: "As a private owner, you can sell your truck by requesting a free valuation through our website. Our team will review your truck details and contact you to discuss the next steps of the sale." },
   { q: "What information do you need to value my truck?", a: "We need the make, model, registration year, mileage and general condition of the truck. Photos help us understand the vehicle better." },
   { q: "Can I sell an older truck with high mileage?", a: "Yes. Age and mileage are taken into account in the valuation, but they do not stop you from requesting one." },
   { q: "Do you buy damaged or non-running trucks?", a: "Tell us about the fault or damage in the valuation form and our team will review the options with you." },
   { q: "What documents are required to sell my truck?", a: "The documents depend on the vehicle and the seller. See our documents page for a general checklist." },
   { q: "How are payment and collection arranged?", a: "Once you accept our offer, our team explains the payment terms and arranges a convenient collection with you." },
-  { q: "Do you buy trucks from companies and fleets?", a: "Yes. We help private owners, operators and transport companies sell one truck or several." },
-  { q: "Where in Spain do you offer your service?", a: "We collect trucks across Spain. Contact us with your location to confirm the collection arrangements." },
+ 
 ];
 
 export default function Home() {
   return (
     <>
      <Hero
-  tag="Professional truck buyers in Spain"
-  title="Sell Your Truck Quickly, Easily and With Confidence"
-  text="Looking to sell your truck quickly? Get a professional valuation, straightforward support and a simple selling process from start to finish."
+  tag="PROFESSIONAL TRUCK BUYERS IN SPAIN"
+  title="Sell Your Truck Quickly,"
+  highlightText="Easily and With Confidence"
+  text="Looking to sell your commercial truck? Get a professional valuation, straightforward support and a simple selling process from start to finish."
   image={hero}
   secondary={{ label: "Call Us Today", href: PHONE_LINK }}
-  badges={["Professional Valuation", "Clear Process", "Collection Across Spain"]}
+  badges={[
+    "Professional Valuation",
+    "Clear Process",
+    "Collection Across Spain",
+  ]}
 />
 
       <Section>
@@ -179,7 +166,10 @@ export default function Home() {
             <Button to="/about-us" className="mt-[30px]">About Us</Button>
           </div>
           <div className="grid gap-[24px] sm:grid-cols-3">
-            {situations.map((s) => <ImageCard key={s.title} {...s} />)}
+            {situations.map((s) => <ImageCard key={s.title} {...s} 
+            className="px-[10px] pt-[10px] pb-[20px]"
+            titleClassName="mt-[20px] px-[5px]"
+            descriptionClassName="px-[5px]"/>)}
           </div>
         </div>
       </Section>
@@ -214,9 +204,9 @@ export default function Home() {
 
       <Section bg="light" 
       className="pb-[110px]">
-        <SectionTitle tag="Vehicle categories" title="We Buy Different Types of Trucks" text="From heavy-duty vehicles to specialised commercial trucks, we purchase a wide range of vehicles across Spain. Explore the truck categories we buy." action={<Button to="/sell-by-make-model">Explore Truck Types</Button>} />
-       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-  {types.map((t) => (
+        <SectionTitle tag="Vehicle categories" title="We Buy Different Types of Trucks" text="From heavy-duty vehicles to specialised commercial trucks, we purchase a wide range of vehicles across Spain. Explore the truck categories we buy." action={<Button to="/truck-types">Explore Truck Types</Button>} />
+       <div className="grid grid-cols-2 gap-[24px] lg:grid-cols-4">
+  {truckCategories.map((t) => (
     <ImageTile
       key={t.title}
       title={t.title}
@@ -244,9 +234,10 @@ export default function Home() {
         key={h.title}
         {...h}
         noImagePadding
-        imageClassName="!h-[258px] !rounded-none"
-        descriptionClassName="text-[14px] leading-[24px] text-[#6C6F73]"
+        imageClassName="!h-[258px] !rounded-none mb-[25px]"
+        descriptionClassName="text-[14px] leading-[22px] text-[#6C6F73] mb-[25px] mx-[25px]"
         className="h-full"
+        titleClassName="!leading-[16px] mx-[25px] "
       />
     ))}
   </div>
@@ -263,7 +254,7 @@ export default function Home() {
     tag="Nationwide collection"
     title="We Collect Commercial Trucks Across Spain"
     text="Selling your truck shouldn't depend on where it's located. We help coordinate vehicle collection across Spain, making the process easier from valuation to collection."
-    contentClassName="w-full lg:w-[630px]"
+    contentClassName="!w-[630px]"
     button={{
       label: "Explore Our Coverage",
       to: "/collection-across-spain",
@@ -271,6 +262,7 @@ export default function Home() {
   >
     <PillCheckList
       light
+      className="gap-[15px]"
       items={[
         "Collection coordination across Spain",
         "Support with collection arrangements",
@@ -278,6 +270,7 @@ export default function Home() {
         "Assistance throughout the selling process",
       ]}
     />
+    <p className="text-[#E7E7E8] text-[16px] leading-[16px] mt-[20px]">And many more locations across all Spanish provinces.</p>
   </ImageText>
 </Section>
       <Faq items={faqs} />

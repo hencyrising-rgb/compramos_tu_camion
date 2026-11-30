@@ -25,7 +25,7 @@ export default function TruckCard({
         <img
           src={image}
           alt={title}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-[255px] w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
 
         {/* Year Badge */}

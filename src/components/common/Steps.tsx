@@ -4,6 +4,7 @@ import IconBox from "./IconBox";
 
 export type Step = {
   icon?: LucideIcon;
+  iconColor?: string;
   image?: string;
   title: string;
   text: string;
@@ -14,7 +15,7 @@ type Props = {
   cols?: 3 | 4;
 };
 
-// Steps with a line connecting the icons/images
+// Steps with gradient lines connecting the icons/images
 export default function Steps({ items, cols = 3 }: Props) {
   return (
     <div
@@ -24,25 +25,45 @@ export default function Steps({ items, cols = 3 }: Props) {
           : "sm:grid-cols-2 lg:grid-cols-3"
       }`}
     >
-      <div className="absolute left-[12%] right-[12%] top-[28px] z-0 hidden h-px bg-[linear-gradient(90deg,rgba(241,118,18,0)_0%,#F17612_50%,rgba(241,118,18,0)_100%)] lg:block" />
-
-      {items.map(({ icon, image, title, text }) => (
+      {items.map(({ icon, iconColor, image, title, text }, index) => (
         <div key={title} className="relative text-center">
+          {/* Connecting gradient border */}
+          {index !== items.length - 1 && (
+            <div
+              className="absolute left-[calc(50%+29px)] top-[28px] z-0 hidden h-px lg:flex"
+              style={{ width: "calc(100% - 58px + 2rem)" }}
+            >
+              {/* Orange gradient */}
+              <div
+                className="h-full w-1/2"
+                style={{
+                  background:
+                    "linear-gradient(90deg, rgba(241, 118, 18, 0) 0%, #F17612 100%)",
+                }}
+              />
+
+              {/* Gray border */}
+              <div className="h-full w-1/2 bg-[#E7E7E8]" />
+            </div>
+          )}
+
           <IconBox
             icon={icon}
+            iconColor={iconColor}
             image={image}
             className="relative z-10 mx-auto size-[58px] rounded-xl border border-[#E7E7E8] bg-[#F5F5F5]"
-            imageClassName="size-[28px]"
+          
           />
 
-          <h3 className="mt-4 text-[20px] font-semibold text-dark">
+          <h3 className="mt-4 text-[20px] font-semibold text-dark leading-[20px]">
             {title}
           </h3>
 
-          <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-gray">
+          <p className="mx-auto mt-2 max-w-xs text-[16px] leading-[28px] text-gray">
             {text}
           </p>
-        </div>
+          </div>
+        
       ))}
     </div>
   );

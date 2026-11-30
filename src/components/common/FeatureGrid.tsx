@@ -17,7 +17,7 @@ type Props = {
   items: Feature[];
   cols?: 2 | 3 | 4;
   variant?: "gray" | "white" | "plain";
-   titleClassName?: string;
+  titleClassName?: string;
 };
 
 const colClass = {
@@ -27,8 +27,9 @@ const colClass = {
 };
 
 const cardClass = {
-  gray: "rounded-xl bg-[#F3F3F3] py-[35px] px-[25px]",
-  white: "rounded-xl border border-border bg-white p-6 py-[35px] px-[25px]",
+  gray: "rounded-xl bg-[#F3F3F3] px-[30px] py-[30px]",
+  white:
+    "min-h-[285px] self-start rounded-[12px] border border-[#E7E7E8] bg-white px-[29px] py-[29px]",
   plain: "",
 };
 
@@ -40,67 +41,72 @@ export default function FeatureGrid({
 }: Props) {
   return (
     <div
-      className={`grid grid-cols-1 gap-x-8 gap-y-[20px] ${colClass[cols]} ${
+      className={`grid grid-cols-1 items-start gap-x-6 gap-y-10 ${colClass[cols]} ${
         cols === 4 ? "lg:[&>div:nth-child(even)]:mt-10" : ""
       }`}
     >
-      {items.map(({ icon, image, iconColor, title, text, button }, index) => (
-        <div
-          key={title}
-          className={`flex flex-col items-start ${cardClass[variant]}`}
-        >
-          {/* Icon or Image */}
-          <IconBox
-            icon={icon}
-            image={image}
-            iconColor={iconColor || (index % 2 === 0 ? "#F17612" : "#092B55")}
-            className={
-              variant === "plain"
-                ? "mb-4 size-[58px] rounded-xl bg-[#F3F3F3] border-2 border-[#E7E7E8]"
-                : variant === "white"
-                  ? "size-[48px] bg-[#E7E7E8]"
-                  : "size-[58px] bg-white"
-            }
-          />
-
-          {/* Title */}
-          <h3
-  className={`${
-    variant === "plain"
-      ? "text-[18px] leading-[26px] font-semibold text-navy"
-      : "mt-[20px] text-[20px] leading-[20px] font-semibold text-dark"
-  } ${titleClassName}`}
->
-  {title}
-</h3>
-
-          {/* Description */}
-          <p
-            className={
-              variant === "plain"
-                ? "mt-4 text-[16px] leading-[26px] text-gray"
-                : "mt-[20px] text-[16px] leading-[28px] text-[#3B3F45]"
-            }
+      {items.map(
+        ({ icon, image, iconColor, title, text, button, titleClassName: itemTitleClass }, index) => (
+          <div
+            key={title}
+            className={`flex self-start flex-col items-start ${cardClass[variant]}`}
           >
-            {text}
-          </p>
+            {/* Icon or Image */}
+            <IconBox
+              icon={icon}
+              image={image}
+              iconColor={
+                iconColor || (index % 2 === 0 ? "#F17612" : "#092B55")
+              }
+              className={
+                variant === "plain"
+                  ? "mb-[20px] size-[58px] rounded-xl border-2 border-[#E7E7E8] bg-[#F3F3F3]"
+                  : variant === "white"
+                    ? "size-[58px] rounded-[10px] border border-[#E7E7E8] bg-[#F3F3F3]"
+                    : "size-[58px] bg-white"
+              }
+            />
 
-          {/* Button */}
-          {button && (
-            <Button
-              variant="outlineDark"
-              href="#valuation"
-              className="mt-5 self-start"
+            {/* Title */}
+            <h3
+              className={`${
+                variant === "plain"
+                  ? "text-[20px] leading-[20px] font-semibold text-navy"
+                  : "mt-[20px] text-[20px] leading-[26px] font-semibold text-[#111827]"
+              } ${titleClassName} ${itemTitleClass || ""}`}
             >
-              {button}
-            </Button>
-          )}
-{/* Orange Bottom Line */}
-{variant === "plain" && cols === 4 && (
-  <span className="mt-5 block h-[2px] w-8 bg-primary" />
-)}
-        </div>
-      ))}
+              {title}
+            </h3>
+
+            {/* Description */}
+            <p
+              className={
+                variant === "plain"
+                  ? "mt-[20px] text-[16px] leading-[28px] text-gray"
+                  : "mt-[12px] text-[16px] leading-[28px] text-[#3B3F45]"
+              }
+            >
+              {text}
+            </p>
+
+            {/* Button */}
+            {button && (
+              <Button
+                variant="outlineDark"
+                href="#valuation"
+                className="mt-5 self-start"
+              >
+                {button}
+              </Button>
+            )}
+
+            {/* Orange Bottom Line */}
+            {variant === "plain" && cols === 4 && (
+              <span className="mt-5 block h-[2px] w-8 bg-primary" />
+            )}
+          </div>
+        ),
+      )}
     </div>
   );
 }

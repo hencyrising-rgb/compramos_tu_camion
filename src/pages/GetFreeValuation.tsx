@@ -1,0 +1,94 @@
+import { Camera, ClipboardList, FileText, Info, MessageCircle, Search, Settings, TrendingUp, Users, Wrench } from "lucide-react";
+import Hero from "../components/common/Hero";
+import Section from "../components/common/Section";
+import SectionTitle from "../components/common/SectionTitle";
+import ImageText from "../components/common/ImageText";
+import FeatureGrid from "../components/common/FeatureGrid";
+import Steps from "../components/common/Steps";
+import RecentPurchases from "../components/common/RecentPurchases";
+import CtaBanner from "../components/common/CtaBanner";
+import ValuationSection from "../components/common/ValuationSection";
+import Testimonials from "../components/common/Testimonials";
+import Faq from "../components/common/Faq";
+import { defaultFaqs } from "../data/common";
+import bg from "../assets/background8.png";
+import PillCheckList from "../components/common/PillCheckList";
+import image from "../assets/image 49.png";
+import icon from "../assets/SVG (14).png";
+
+
+
+const why = [
+  { icon: Wrench, title: "Vehicle Condition and Equipment", text: "Consider the vehicle's condition, specifications and installed equipment when assessing its value." },
+  { icon: TrendingUp, title: "Market-Based Assessment", text: "Review relevant market factors and the type of commercial vehicle being evaluated for a fair result." },
+  { icon: Users, title: "Professional Guidance", text: "Understand the information needed to assess your truck and discuss the next steps with our team." },
+  { icon: FileText, title: "Clear Process", text: "Submit your vehicle details and receive guidance on how the valuation process proceeds from here." },
+];
+
+const steps = [
+  { icon: FileText, title: "Enter the Basic Details", text: "Enter the make, model, registration year, mileage and other essential vehicle information." },
+  { icon: Info, title: "Add Vehicle Information", text: "Describe the truck's condition, fuel type, equipment and any relevant details. Upload photographs where possible." },
+  { icon: Search, title: "Professional Assessment", text: "Our team reviews the information submitted and evaluates the vehicle based on its specifications, condition and market factors." },
+  { icon: MessageCircle, title: "Discuss the Next Steps", text: "We communicate the assessment and explain the available next steps for selling your truck." },
+];
+
+const prepare = [
+  { image:icon, title: "Accurate Vehicle Details", text: "Provide the make, model, registration year and mileage for the most accurate assessment of your vehicle." },
+  { icon: Settings, title: "Condition and Equipment", text: "Describe the vehicle's current condition and any specialist equipment, modifications or installed accessories." },
+  { icon: Camera, title: "Clear Photographs", text: "Upload useful photographs showing the truck's exterior, interior and relevant equipment." },
+];
+
+export default function GetFreeValuation() {
+  return (
+    <>
+      <Hero
+        tag="Professional truck valuation"
+        title="How Much Is Your Truck Worth?"
+        text="Get a professional valuation for your used truck and take the next step towards selling it with confidence."
+        image={bg}
+        secondary={{ label: "How It Works", to: "/how-it-works" }}
+        badges={["Professional Valuation", "No Obligation", "Secure Selling Process"]}
+      />
+
+      <Section className="mb-[110px]">
+        <ImageText
+          imageLeft
+          tag="Used truck valuation"
+          title="Find Out How Much Your Truck Is Worth"
+          text={[
+            "Understanding your truck's value is an important first step when preparing to sell. Our team reviews the information you provide to assess your vehicle's specifications, condition and relevant market factors.",
+            "Whether you own an individual commercial vehicle or manage a fleet, our valuation process helps you understand the next steps towards selling your truck.",
+          ]}
+          image={image}
+          button={{ label: "Start Your Valuation" }}
+          imageClassName="!h-[705px]"
+        >
+          <PillCheckList  items={["Professional vehicle assessment", "No-obligation valuation request", "Clear guidance on the next steps"]} />
+        </ImageText>
+      </Section>
+
+      <RecentPurchases bg="light" title="Truck Valuations and Purchases Across Spain" />
+
+      <Section>
+        <SectionTitle center tag="Why a professional valuation?" title="Understand Your Truck's Value Before You Sell" />
+        <FeatureGrid items={why} cols={4} variant="white" />
+      </Section>
+
+      <Section className="mb-[110px]">
+        <SectionTitle center tag="Our valuation process" title="How Does Our Truck Valuation Work?" />
+        <Steps items={steps} cols={4} />
+      </Section>
+
+      <CtaBanner title="Need Help with Your Truck Valuation?" text="Our team can help you understand the information required and guide you through the next steps." />
+
+      <Section>
+        <SectionTitle center tag="Prepare your truck details" title="Help Us Understand Your Truck's Value" />
+        <FeatureGrid items={prepare} cols={3} variant="gray" />
+      </Section>
+
+      <ValuationSection />
+      <Testimonials />
+      <Faq items={defaultFaqs} />
+    </>
+  );
+}

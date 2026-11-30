@@ -11,6 +11,63 @@ import icon5 from "../assets/MANUFACTURERS (5).png";
 import icon6 from "../assets/MANUFACTURERS (6).png";
 import icon7 from "../assets/MANUFACTURERS (7).png";
 
+import recent from "../assets/recent.png";
+import recent2 from "../assets/recent2.png";
+import recent3 from "../assets/recent3.png";
+import recent4 from "../assets/recent4.png";
+
+import category from "../assets/category/category.png";
+import category2 from "../assets/category/category2.png";
+import category3 from "../assets/category/category3.png";
+import category4 from "../assets/category/category4.png";
+import category5 from "../assets/category/category5.png";
+import category6 from "../assets/category/category6.png";
+import category7 from "../assets/category/category7.png";
+import category8 from "../assets/category/category8.png";
+
+export const truckCategories = [
+  {
+    image: category,
+    title: "Tractor Units",
+    description: "Long-haul and regional tractor units from all major manufacturers.",
+  },
+  {
+    image: category2,
+    title: "Rigid Trucks",
+    description: "Reliable rigid trucks for urban, regional and long-distance transport.",
+  },
+  {
+    image: category3,
+    title: "Refrigerated Trucks",
+    description: "Temperature-controlled trucks for food and specialist deliveries.",
+  },
+  {
+    image: category4,
+    title: "Tipper Trucks",
+    description: "Heavy-duty tipper trucks for construction and material transport.",
+  },
+  {
+    image: category5,
+    title: "Crane Trucks",
+    description: "Truck-mounted cranes for lifting and specialist transport operations.",
+  },
+  {
+    image: category6,
+    title: "Flatbed Trucks",
+    description: "Versatile flatbed trucks for transporting heavy and oversized loads.",
+  },
+  {
+    image: category7,
+    title: "Tanker Trucks",
+    description: "Specialist tanker trucks for transporting liquids and bulk materials.",
+  },
+  {
+    image: category8,
+    title: "Other Commercial",
+    description: "A wide range of specialist and other commercial vehicles.",
+  },
+];
+
 export const testimonials = [
   {
     name: "Annette Black",
@@ -48,8 +105,50 @@ export const valuationPoints = [
   "We handle the paperwork for you",
 ];
 
-export const ctaBadges = [
-  "Free Valuation",
-  "Personalised Service",
-  "Nationwide Enquiries",
+export const ctaBadges = ["Free Valuation", "Personalised Service", "Nationwide Enquiries"];
+
+
+export const recentPurchases = [
+  {
+    image: recent,
+    year: 2018,
+    category: "Tractor Unit",
+    brand: "Scania",
+    title: "R500 Tractor Unit",
+    location: "Madrid, Spain",
+  },
+  {
+    image: recent2,
+    year: 2017,
+    category: "Tractor Unit",
+    brand: "Mercedes-Benz",
+    title: "Actros 1845",
+    location: "Barcelona, Spain",
+  },
+  {
+    image: recent3,
+    year: 2016,
+    category: "Refrigerated Truck",
+    brand: "DAF",
+    title: "XF 460 Refrigerated",
+    location: "Valencia, Spain",
+  },
+  {
+    image: recent4,
+    year: 2015,
+    category: "Tipper Truck",
+    brand: "Volvo",
+    title: "FH 500 Tipper",
+    location: "Sevilla, Spain",
+  },
+];
+
+
+export const defaultFaqs = [
+  { q: "How can I sell my truck as a private owner?", a: "As a private owner, you can sell your truck by requesting a free valuation through our website. Our team will review your truck details and contact you to discuss the next steps of the sale." },
+  { q: "What information do I need to request a valuation?", a: "We need the make, model, registration year, mileage and general condition of your truck." },
+  { q: "How is my truck's value assessed?", a: "We review your truck's specifications, condition and relevant market considerations." },
+  { q: "What documents are needed to sell my truck?", a: "The documents depend on your vehicle and situation. Our team will explain what applies to you." },
+  { q: "How does payment work?", a: "Our team explains the payment terms when we discuss the offer, before you decide to proceed." },
+  { q: "Can you arrange collection of my truck?", a: "Yes. We coordinate collection across Spain at a time that suits you." },
 ];

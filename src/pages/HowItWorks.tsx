@@ -1,4 +1,4 @@
-import { ClipboardCheck, FileText, FilePen, Handshake, Phone, Truck, UserCheck } from "lucide-react";
+import { ClipboardCheck, FileText, FilePen,  Truck, UserCheck,PhoneCall  } from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
@@ -8,11 +8,15 @@ import Steps from "../components/common/Steps";
 import PillCheckList from "../components/common/PillCheckList";
 import Faq from "../components/common/Faq";
 import bg from "../assets/background6.png";
+import handshake from "../assets/step3.png";
+import call from "../assets/SVG (6).png";
+import document from "../assets/document2.png";
+
 
 const steps = [
-  { icon: FilePen, title: "Tell Us About Your Truck", text: "Fill in our valuation form with your truck's basic details, including its make, model, year, mileage and condition. Add a few photos to help us understand your vehicle better." },
-  { icon: Phone, title: "Get a Professional Offer", text: "Our team reviews the information you provide and assesses your truck based on its specifications, condition and current market value. We'll get in touch with you to discuss our offer." },
-  { icon: Handshake, title: "We Handle the Next Steps", text: "Once you accept our offer, we'll guide you through the required paperwork and arrange a convenient collection for your truck. Our team will support you throughout the process." },
+  { icon: FileText, title: "Tell Us About Your Truck", text: "Fill in our valuation form with your truck's basic details, including its make, model, year, mileage and condition. Add a few photos to help us understand your vehicle better." },
+  { image: call, title: "Get a Professional Offer", text: "Our team reviews the information you provide and assesses your truck based on its specifications, condition and current market value. We'll get in touch with you to discuss our offer." },
+  { image: handshake, title: "We Handle the Next Steps", text: "Once you accept our offer, we'll guide you through the required paperwork and arrange a convenient collection for your truck. Our team will support you throughout the process." },
 ];
 
 const why = [
@@ -43,22 +47,22 @@ export default function HowItWorks() {
         badges={["No Obligation", "Fast Process", "Anywhere in Spain"]}
       />
 
-      <Section>
+      <Section className="mb-[110px]">
         <SectionTitle center tag="How it works" title="Three Steps to Sell Your Truck" text="From the first enquiry to collection, we make selling your truck straightforward." />
         <Steps items={steps} />
       </Section>
 
-      <Section bg="light">
+      <Section bg="light" className="pb-[110px]">
         <SectionTitle center tag="Sell with confidence" title="A Straightforward Way to Sell Your Truck" text="We focus on making every step clear, convenient and professional, so you know what to expect from the beginning." />
         <FeatureGrid items={why} cols={4} variant="plain" />
       </Section>
 
-    <Section>
+    <Section className="">
   <ImageText
     tag="Get started"
     title="Help Us Understand Your Truck"
     text="To provide a more accurate valuation, share as much information as possible about your vehicle."
-    image="/images/documents.jpg"
+    image={document}
     button={{ label: "Get a Free Valuation" }}
   >
     <PillCheckList

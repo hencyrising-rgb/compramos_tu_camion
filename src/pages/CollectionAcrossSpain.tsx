@@ -1,4 +1,4 @@
-import { Banknote, Calendar, FilePen, Handshake, Map, Search, Wallet, FileText } from "lucide-react";
+
 import Hero from "../components/common/Hero";
 import hero from "../assets/Hero2.png";
 import Section from "../components/common/Section";
@@ -11,19 +11,31 @@ import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
+import truck from "../assets/truck4.png";
+import step1 from "../assets/step1.png";
+import step2 from "../assets/Frame (9).png";
+import step3 from "../assets/Frame (10).png";
+import step4 from "../assets/Frame (11).png";
+import image from "../assets/Frame (12).png";
+import image2 from "../assets/Frame (13).png";
+import image3 from "../assets/Frame (14).png";
+import image4 from "../assets/Frame (15).png";
+
+
+
 
 const why = [
-  { icon: Wallet, title: "Secure Payment", text: "Clear payment terms and a reliable transaction process, so you know exactly what to expect at every stage." },
-  { icon: Search, title: "Professional Valuation", text: "An assessment based on your truck's condition, specifications and current market value." },
-  { icon: FileText, title: "Paperwork Assistance", text: "Guidance through the documentation process, helping you avoid complications." },
-  { icon: Map, title: "Nationwide Coverage", text: "Support for sellers across our service areas in Spain, from the Mediterranean coast to Andalusia." },
+  { image:image, title: "Secure Payment", text: "Clear payment terms and a reliable transaction process, so you know exactly what to expect at every stage." },
+  { image:image2, title: "Professional Valuation", text: "An assessment based on your truck's condition, specifications and current market value." },
+  { image:image3, title: "Paperwork Assistance", text: "Guidance through the documentation process, helping you avoid complications." },
+  { image:image4, title: "Nationwide Coverage", text: "Support for sellers across our service areas in Spain, from the Mediterranean coast to Andalusia." },
 ];
 
 const steps = [
-  { icon: FilePen, title: "Get your truck appraised", text: "Provide the make, model, year, mileage and other relevant vehicle information." },
-  { icon: Calendar, title: "Specify one for an evaluation", text: "If you accept the offer, our team will conduct a thorough evaluation of your truck at your home." },
-  { icon: Handshake, title: "Receive a personalized offer", text: "We will offer you a cost-effective deal tailored to the condition and potential of your truck." },
-  { icon: Banknote, title: "Get the best profit", text: "You will receive immediate cash payment, and you can leave the rest of the arrangements and procedures in our hands." },
+  { image:step1, title: "Get your truck appraised", text: "Provide the make, model, year, mileage and other relevant vehicle information." },
+  {image:step2, title: "Specify one for an evaluation", text: "If you accept the offer, our team will conduct a thorough evaluation of your truck at your home." },
+  { image:step3, title: "Receive a personalized offer", text: "We will offer you a cost-effective deal tailored to the condition and potential of your truck." },
+  { image:step4, title: "Get the best profit", text: "You will receive immediate cash payment, and you can leave the rest of the arrangements and procedures in our hands." },
 ];
 
 const compareRows = [
@@ -54,7 +66,7 @@ export default function CollectionAcrossSpain() {
         badges={["Nationwide Coverage", "Professional Valuation", "Trusted Truck Buyers"]}
       />
 
-      <Section>
+      <Section className="mb-[110px]">
         <ImageText
           tag="Our service area"
           title="Where to Sell Your Used Truck with Confidence"
@@ -62,20 +74,31 @@ export default function CollectionAcrossSpain() {
             "CompramosTuCamión.es provides a professional, transparent truck-buying service across the main regions of Spain. We offer straightforward valuations based on the actual condition, specifications and market value of your vehicle.",
             "Whether you are a private seller, a business owner or managing a fleet, our team is ready to guide you through the process from first contact to final transfer. No unnecessary delays, no hidden conditions.",
           ]}
-          image="/images/truck-road.jpg"
+          image={truck}
           button={{ label: "Get a Free Valuation" }}
         />
       </Section>
 
-      <Section bg="light">
+      <Section bg="light" className="pb-[110px]">
         <SectionTitle center tag="Why choose us" title="Why Sell Your Truck to Us?" />
         <FeatureGrid items={why} cols={4} variant="white" />
       </Section>
+<Section className="mb-[110px]">
+  <SectionTitle
+    center
+    tag="Why sell directly to us?"
+    title="Why Is Selling Your Truck with Us the Smartest Choice?"
+  />
 
-      <Section>
-        <SectionTitle center tag="Why sell directly to us?" title="Why Is Selling Your Truck with Us the Smartest Choice?" />
-        <ComparisonTable columns={["We Buy Your Truck", "Concessionaire", "Individuals"]} rows={compareRows} />
-      </Section>
+  <ComparisonTable
+    columns={[
+      "We Buy Your Truck",
+      "Concessionaire",
+      "Individuals",
+    ]}
+    rows={compareRows}
+  />
+</Section>
 
       <CtaBanner title="Need Help Identifying Your Truck?" text="Not sure which category matches your vehicle? Contact our team or request a valuation to discuss your truck's details." />
 

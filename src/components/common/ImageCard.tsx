@@ -38,7 +38,7 @@ export default function ImageCard({
         )}
       </div>
 
-      <div className="px-[20px]">
+      <div>
         <h3 className={`text-[16px] leading-[26px] font-semibold text-dark ${titleClassName}`}>
   {title}
 </h3>

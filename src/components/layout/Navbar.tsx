@@ -8,7 +8,7 @@ import Button from "../common/Button";
 import logo from "../../assets/Logo.png";
 
 const links = [
-  { to: "/sell-your-truck", label: "Sell Your Truck" },
+  { to: "/", label: "Sell Your Truck" },
   { to: "/how-it-works", label: "How it works" },
   { to: "/collection-across-spain", label: "Collection across Spain" },
   { to: "/about-us", label: "About Us" },
