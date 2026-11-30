@@ -15,7 +15,7 @@ type Props = {
   imageClassName?: string;
 };
 
-export default function ImageText({
+export default function   ImageText({
   tag,
   title,
   text,

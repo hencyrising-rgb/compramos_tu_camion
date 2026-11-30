@@ -17,7 +17,7 @@ export default function PillCheckList({
       {items.map((item) => (
         <li
           key={item}
-          className={`flex w-fit max-w-full items-center gap-2 rounded-full px-3 py-3 text-xs leading-4 sm:px-4 sm:py-3 sm:text-sm sm:leading-5 md:px-[18px] md:py-[12px] md:text-[15px] lg:px-[20px] lg:py-[15px] xl:text-[18px] xl:leading-[18px] ${
+          className={`flex w-fit max-w-full items-center gap-2 rounded-full px-3 py-3 text-[11px] leading-4 sm:px-4 sm:py-3 sm:text-sm sm:leading-5 md:px-[18px] md:py-[12px] md:text-[15px] lg:px-[20px] lg:py-[15px] xl:text-[18px] xl:leading-[18px] ${
             light ? "bg-white/10 text-white" : "bg-light text-navy"
           }`}
         >

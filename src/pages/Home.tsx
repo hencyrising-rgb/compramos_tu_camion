@@ -254,7 +254,7 @@ export default function Home() {
     tag="Nationwide collection"
     title="We Collect Commercial Trucks Across Spain"
     text="Selling your truck shouldn't depend on where it's located. We help coordinate vehicle collection across Spain, making the process easier from valuation to collection."
-    contentClassName="!w-[630px]"
+    contentClassName="sm:!w-[630px]"
     button={{
       label: "Explore Our Coverage",
       to: "/collection-across-spain",
@@ -270,7 +270,7 @@ export default function Home() {
         "Assistance throughout the selling process",
       ]}
     />
-    <p className="text-[#E7E7E8] text-[16px] leading-[16px] mt-[20px]">And many more locations across all Spanish provinces.</p>
+    <p className="text-[#E7E7E8] text-[12px] md:text-[16px] leading-[16px] mt-[20px]">And many more locations across all Spanish provinces.</p>
   </ImageText>
 </Section>
       <Faq items={faqs} />

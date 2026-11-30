@@ -5,6 +5,7 @@ import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 import Button from "../common/Button";
+import LanguageSwitcher from "../common/LanguageSwitcher";
 import logo from "../../assets/Logo.png";
 
 const links = [
@@ -41,7 +42,7 @@ export default function Navbar() {
     <>
       {/* Navbar */}
       <header className="absolute inset-x-3 top-3 z-30 sm:inset-x-5 sm:top-4 xl:inset-x-8">
-        <div className="mx-auto flex h-[68px] w-full max-w-[18  40px] items-center justify-between gap-3 rounded-xl bg-white px-4 shadow-sm sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[100px] xl:px-[30px]">
+        <div className="mx-auto flex h-[68px] w-full max-w-[1840px] items-center justify-between gap-3 rounded-xl bg-white px-4 shadow-sm sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[100px] xl:px-[30px]">
 
           {/* Logo */}
           <Link
@@ -52,12 +53,12 @@ export default function Navbar() {
             <img
               src={logo}
               alt="Compramos Tu Camión"
-              className="h-auto w-[110px] object-contain sm:w-[140px] md:w-[170px] xl:w-[210px] 2xl:w-[224px]"
+              className="h-auto w-[110px] object-contain sm:w-[140px] md:w-[170px] xl:w-[190px] 2xl:w-[224px]"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-4 xl:flex 2xl:gap-[30px]">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-[30px]">
             {links.map(({ to, label }) => (
               <NavLink
                 key={to}
@@ -75,27 +76,33 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Desktop CTA */}
-          <div className="hidden shrink-0 xl:block">
-            <Button
-              href="#valuation"
-              className="!px-5 !py-3 !text-[14px] !leading-[18.57px] !font-medium !bg-primary !text-white hover:!bg-navy 2xl:!px-[30px] 2xl:!py-4 2xl:!text-[18px]"
-            >
-              Get a free valuation
-            </Button>
-          </div>
+          {/* Right Side Actions */}
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:ml-0">
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-navy transition hover:bg-gray-100 xl:hidden"
-          >
-            <Menu size={25} strokeWidth={1.8} />
-          </button>
+            <LanguageSwitcher />
+
+            {/* Desktop CTA */}
+            <div className="hidden xl:block">
+              <Button
+                href="#valuation"
+                className="!whitespace-nowrap !px-5 !py-3 !text-[14px] !leading-[18.57px] !font-medium !bg-primary !text-white hover:!bg-navy 2xl:!px-[30px] 2xl:!py-4 2xl:!text-[18px]"
+              >
+                Get a free valuation
+              </Button>
+            </div>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-navy transition hover:bg-gray-100 xl:hidden"
+            >
+              <Menu size={25} strokeWidth={1.8} />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -113,7 +120,7 @@ export default function Navbar() {
         id="mobile-navigation"
         aria-label="Mobile navigation"
         aria-hidden={!open}
-        className={`fixed left-0 top-0 z-50 flex h-dvh w-[85%] max-w-[360px] flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out xl:hidden ${
+        className={`fixed left-0 top-0 z-50 flex h-dvh w-[85%] max-w-[360px] flex-col bg-white transition-transform duration-300 ease-in-out xl:hidden ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
