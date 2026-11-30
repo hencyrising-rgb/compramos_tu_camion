@@ -1,4 +1,4 @@
-import { Camera, ClipboardList, FileText, Info, MessageCircle, Search, Settings, TrendingUp, Users, Wrench } from "lucide-react";
+import { Camera, FileText, Info, MessageCircle, Search, Settings, TrendingUp, Users, Wrench } from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";

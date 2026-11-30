@@ -1,7 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import Home from "./pages/Home";
-import SellYourTruck from "./pages/SellYourTruck";
 import HowItWorks from "./pages/HowItWorks";
 import CollectionAcrossSpain from "./pages/CollectionAcrossSpain";
 import BusinessFleetSales from "./pages/BusinessFleetSales";

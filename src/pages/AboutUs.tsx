@@ -1,4 +1,4 @@
-import { Award, Eye, CircleCheckBig ,FileText, Map, MessageCircle, Search, Truck, ClipboardCheck, Users, Zap } from "lucide-react";
+import { Award, Eye, CircleCheckBig , Map, Search, Truck, ClipboardCheck, Users, Zap } from "lucide-react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
