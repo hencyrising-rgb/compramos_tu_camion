@@ -19,7 +19,7 @@ export default function TruckCard({
   location,
 }: Props) {
   return (
-    <div className="group overflow-hidden rounded-[12px] border border-[#E7E7E8] bg-white">
+    <div className="group overflow-hidden rounded-[14px] border border-[#E7E7E8] bg-white">
       {/* Truck Image */}
       <div className="relative h-[220px] overflow-hidden sm:h-[240px]">
         <img
@@ -30,13 +30,13 @@ export default function TruckCard({
 
         {/* Year Badge */}
         {year && (
-          <span className="absolute left-[10px] top-[10px] rounded-full bg-dark px-[10px] py-[6px] text-[10px] leading-[10px] font-medium text-white">
+          <span className="absolute left-[10px] top-[10px] rounded-full bg-dark px-[10px] py-[6px] text-[10px] leading-[10px] text-white">
             {year}
           </span>
         )}
 
         {/* Category Badge */}
-        <span className="absolute right-[10px] top-[10px] rounded-full bg-primary px-[10px] py-[6px] text-[10px] font-medium text-white">
+        <span className="absolute right-[10px] top-[10px] rounded-full bg-primary px-[10px] py-[6px] text-[10px] text-white">
           {category}
         </span>
       </div>

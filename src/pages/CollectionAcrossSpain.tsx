@@ -81,7 +81,7 @@ export default function CollectionAcrossSpain() {
 
       <Section bg="light" className="pb-18 md:pb-[110px]">
         <SectionTitle center tag="Why choose us" title="Why Sell Your Truck to Us?" />
-        <FeatureGrid items={why} cols={4} variant="white" />
+        <FeatureGrid items={why} cols={4} variant="white"  gapX="gap-[24px]" />
       </Section>
 <Section className="mb-18 md:mb-[110px]">
   <SectionTitle

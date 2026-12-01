@@ -11,6 +11,7 @@ export type Feature = {
   text: string;
   button?: string;
   titleClassName?: string;
+  className?: string;
 };
 
 type Props = {
@@ -18,6 +19,7 @@ type Props = {
   cols?: 2 | 3 | 4;
   variant?: "gray" | "white" | "plain";
   titleClassName?: string;
+  gapX?: string;
 };
 
 const colClass = {
@@ -38,18 +40,31 @@ export default function FeatureGrid({
   cols = 3,
   variant = "gray",
   titleClassName = "",
+  gapX = "",
 }: Props) {
   return (
     <div
-      className={`grid grid-cols-1 items-start gap-4 md:gap-[32px] ${colClass[cols]} ${
+      className={`grid grid-cols-1 items-start ${gapX} ${colClass[cols]} ${
         cols === 4 ? "lg:[&>div:nth-child(even)]:mt-10" : ""
       }`}
     >
       {items.map(
-        ({ icon, image, iconColor, title, text, button, titleClassName: itemTitleClass }, index) => (
+        (
+          {
+            icon,
+            image,
+            iconColor,
+            title,
+            text,
+            button,
+            titleClassName: itemTitleClass,
+            className: itemClassName,
+          },
+          index,
+        ) => (
           <div
             key={title}
-            className={`flex self-start flex-col items-start ${cardClass[variant]}`}
+            className={`flex self-start flex-col items-start ${cardClass[variant]} ${itemClassName || ""}`}
           >
             {/* Icon or Image */}
             <IconBox

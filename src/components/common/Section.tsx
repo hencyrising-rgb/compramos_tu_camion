@@ -4,8 +4,8 @@ import Container from "./Container";
 
 const backgrounds = {
   white: "",
-  light: "mx-2 rounded-3xl bg-light",
-  navy: "mx-[20px] rounded-3xl bg-navy",
+  light: "mx-2 rounded-[20px] bg-light",
+  navy: "mx-[20px] rounded-[20px] bg-navy",
 };
 
 type Props = {

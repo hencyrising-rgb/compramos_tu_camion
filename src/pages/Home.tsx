@@ -176,7 +176,7 @@ export default function Home() {
 
       <Section>
         <SectionTitle center tag="Why choose us" title="A Straightforward Way to Sell Your Truck" text="Selling a commercial vehicle involves more than agreeing on a price. We provide professional support to help make every step clear and manageable." />
-        <FeatureGrid items={whyUs} cols={4} variant="plain" />
+        <FeatureGrid items={whyUs} cols={4} variant="plain" gapX="gap-[32px]" />
       </Section>
 
       <Section>
@@ -193,7 +193,7 @@ export default function Home() {
     action={<Button href="/get-a-free-valuation#valuation">I Want to Sell My Truck</Button>}
   />
 
-  <div className="grid grid-cols-1 gap-4 md:gap-[25px] sm:grid-cols-2 lg:grid-cols-4">
+  <div className="grid grid-cols-1 gap-4 md:gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
     {recent.map((truck) => (
       <TruckCard key={truck.title} {...truck} />
     ))}
