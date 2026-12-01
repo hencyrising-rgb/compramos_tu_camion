@@ -12,7 +12,7 @@ export default function ImageTile({
   description,
 }: Props) {
   return (
-    <div className="group relative h-[256px] overflow-hidden rounded-xl">
+    <div className="group relative h-full overflow-hidden rounded-xl">
       <img
         src={image}
         alt={title}

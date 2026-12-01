@@ -93,7 +93,7 @@ export default function FeatureGrid({
             {button && (
               <Button
                 variant="outlineDark"
-                href="#valuation"
+                href="/get-a-free-valuation#valuation"
                 className="mt-5 self-start"
               >
                 {button}

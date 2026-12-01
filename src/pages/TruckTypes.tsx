@@ -104,7 +104,7 @@ export default function TruckTypes() {
         <SectionTitle center tag="Simple steps" title="Selling Your Truck Can Be Straightforward" />
         <Steps items={steps} />
         <div className="mt-8 text-center">
-          <Button href="#valuation">Get a Truck Valuation</Button>
+          <Button href="/get-a-free-valuation#valuation">Get a Truck Valuation</Button>
         </div>
       </Section>
 

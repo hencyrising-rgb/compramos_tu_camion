@@ -155,7 +155,7 @@ export default function SellByMakeModel() {
             <p className="mt-[11px] text-[16px] leading-[28px] text-[#3B3F45]">{text}</p>
 
             <div className="mt-auto pt-[25px]">
-              <Button variant="outlineDark" href="#valuation">{button}</Button>
+              <Button variant="outlineDark" href="/get-a-free-valuation#valuation">{button}</Button>
             </div>
           </div>
         </SwiperSlide>

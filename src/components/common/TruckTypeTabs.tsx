@@ -24,7 +24,7 @@ export default function TruckTypeTabs() {
             aria-pressed={active === i}
             className={`w-full flex-1 rounded-full px-4 py-[15px] text-[15px] leading-[18px] font-medium transition-all duration-300 md:max-w-[310px] md:py-[18px] md:text-[17px] ${
               active === i
-                ? "bg-[#F17612] text-white shadow-[0_3px_8px_rgba(241,118,18,0.2)]"
+                ? "bg-[#F17612] text-white "
                 : "bg-[#F4F5F7] text-[#3B3F45] hover:bg-[#E9EAED]"
             }`}
           >

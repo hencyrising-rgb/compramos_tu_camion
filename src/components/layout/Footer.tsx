@@ -67,7 +67,7 @@ export default function Footer() {
           style={{ backgroundImage: `url(${bg})` }}
         >
           <div className="relative min-w-0">
-            <Tag>Get started today</Tag>
+            <Tag dark>Get started today</Tag>
 
             <h2 className="mt-[15px] font-secondary text-2xl leading-tight font-medium text-white sm:text-3xl md:text-[40px] md:leading-[60px]">
               Ready to Sell Your Truck?

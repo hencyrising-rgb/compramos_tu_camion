@@ -28,7 +28,7 @@ export default function ImageCard({
         <img
           src={image}
           alt={title}
-          className={`block h-44 w-full rounded-[12px] object-cover ${imageClassName}`}
+          className={`block w-full rounded-[12px] object-cover ${imageClassName}`}
         />
 
         {tag && (

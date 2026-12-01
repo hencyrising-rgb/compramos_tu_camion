@@ -6,6 +6,7 @@ import ArticleCard from "../components/common/ArticleCard";
 import BlogSidebar from "../components/common/BlogSidebar";
 import Testimonials from "../components/common/Testimonials";
 import { articles, categoryNames, recentArticles } from "../data/blog";
+import bg from "../assets/hero-background/background11.png";
 
 const ALL = "All Articles";
 
@@ -29,7 +30,7 @@ export default function Blog() {
         tag="Knowledge & insights"
         title="Truck Buying Guides, Tips & Industry Insights"
         text="Explore expert advice on selling used trucks, vehicle valuations, Spanish regulations, documentation and commercial transport."
-        image="/images/hero-blog.jpg"
+        image={bg}
         primaryLabel="Sell Your Truck"
         secondary={{ label: "Explore Our Story", to: "/about-us" }}
         badges={["Expert Truck Guides", "Selling Tips", "Industry Insights"]}

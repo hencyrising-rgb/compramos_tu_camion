@@ -346,7 +346,7 @@ function SelectField({
 
         {/* Menu */}
         {open && (
-          <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-xl border border-[#E1E5EB] bg-white shadow-[0_10px_30px_rgba(16,24,40,0.12)]">
+          <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-xl border border-[#E1E5EB] bg-white">
             {searchable && (
               <div className="flex items-center gap-2 border-b border-[#E1E5EB] px-3.5 py-3">
                 <Search size={14} strokeWidth={1.5} className="shrink-0 text-[#8293AA]" />
@@ -612,7 +612,7 @@ export default function ValuationForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-white px-5 py-8 shadow-lg md:px-[30px] md:py-[55px]"
+      className="rounded-2xl bg-white px-5 py-8 md:px-[30px] md:py-[55px]"
     >
       {/* Step header */}
       <div className="flex items-center justify-between">

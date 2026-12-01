@@ -14,7 +14,7 @@ export default function ValuationSection({
   return (
     <Section
       bg="navy"
-      id="valuation"
+      
       className="mt-18 md:mt-[110px] bg-cover bg-center bg-no-repeat pb-18 md:pb-[110px]"
       style={{ backgroundImage: `url(${bgimage})` }}
     >

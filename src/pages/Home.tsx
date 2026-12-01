@@ -180,7 +180,7 @@ export default function Home() {
       </Section>
 
       <Section>
-        <SectionTitle tag="How it works" title="Sell Your Truck in Three Simple Steps" text="Our process is designed to make selling your commercial vehicle clear and straightforward, from the first details to the final collection." action={<Button href="#valuation">Get a Free Valuation</Button>} />
+        <SectionTitle tag="How it works" title="Sell Your Truck in Three Simple Steps" text="Our process is designed to make selling your commercial vehicle clear and straightforward, from the first details to the final collection." action={<Button href="/get-a-free-valuation#valuation">Get a Free Valuation</Button>} />
         <Steps items={steps} />
       </Section>
 
@@ -190,10 +190,10 @@ export default function Home() {
     tag="Recent purchases"
     title="Recently Purchased Trucks Across Spain"
     text="Explore a selection of commercial vehicles we've recently purchased from sellers across Spain, covering different truck types and configurations."
-    action={<Button href="#valuation">I Want to Sell My Truck</Button>}
+    action={<Button href="/get-a-free-valuation#valuation">I Want to Sell My Truck</Button>}
   />
 
-  <div className="grid grid-cols-1 gap-4 md:gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
+  <div className="grid grid-cols-1 gap-4 md:gap-[25px] sm:grid-cols-2 lg:grid-cols-4">
     {recent.map((truck) => (
       <TruckCard key={truck.title} {...truck} />
     ))}
@@ -234,7 +234,7 @@ export default function Home() {
         key={h.title}
         {...h}
         noImagePadding
-        imageClassName="!h-[258px] !rounded-none mb-[25px]"
+        imageClassName="!h-full  !rounded-none mb-[25px]"
         descriptionClassName="text-[14px] leading-[22px] text-[#6C6F73] mb-[25px] mx-[25px]"
         className="h-full"
         titleClassName="!leading-[16px] mx-[25px] "
@@ -251,11 +251,11 @@ export default function Home() {
 >
   <ImageText
     dark
-    darkTag
+    heroTag
     tag="Nationwide collection"
     title="We Collect Commercial Trucks Across Spain"
     text="Selling your truck shouldn't depend on where it's located. We help coordinate vehicle collection across Spain, making the process easier from valuation to collection."
-    contentClassName="sm:!w-[630px]"
+    contentClassName="max-w-[630px]"
     button={{
       label: "Explore Our Coverage",
       to: "/collection-across-spain",
@@ -263,7 +263,7 @@ export default function Home() {
   >
     <PillCheckList
       light
-      className="gap-[15px]"
+      className="gap-[15px] "
       items={[
         "Collection coordination across Spain",
         "Support with collection arrangements",

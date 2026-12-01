@@ -125,7 +125,7 @@ export default function SellYourTruck() {
         you understand the process and guides you through the valuation and sale.
       </p>
 
-      <Button href="#valuation" className="mt-[25px]">
+      <Button href="/get-a-free-valuation#valuation" className="mt-[25px]">
         Get a Free Valuation
       </Button>
     </div>

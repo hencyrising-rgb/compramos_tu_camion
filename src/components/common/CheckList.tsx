@@ -7,7 +7,7 @@ type Props = {
 
 export default function CheckList({ items, className = "" }: Props) {
   return (
-    <ul className={`flex flex-wrap gap-x-4 gap-y-2 ${className}`}>
+    <ul className={`flex flex-wrap gap-x-[15px] gap-y-2 ${className}`}>
       {items.map((item) => (
         <li
           key={item}

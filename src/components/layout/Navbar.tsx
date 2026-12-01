@@ -41,8 +41,8 @@ export default function Navbar() {
   return (
     <>
       {/* Navbar */}
-      <header className="absolute inset-x-3 top-3 z-30 sm:inset-x-5 sm:top-4 xl:inset-x-8">
-        <div className="mx-auto flex h-[68px] w-full max-w-[1840px] items-center justify-between gap-3 rounded-xl bg-white px-4 shadow-sm sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[100px] xl:px-[30px]">
+      <header className="absolute inset-x-0 z-40 top-3.5 px-3.5 sm:top-10 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-[68px] w-full max-w-[1840px] items-center justify-between gap-3 rounded-xl bg-white px-4  sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[100px] xl:px-[30px]">
 
           {/* Logo */}
           <Link
@@ -84,7 +84,7 @@ export default function Navbar() {
             {/* Desktop CTA */}
             <div className="hidden xl:block">
               <Button
-                href="#valuation"
+                href="/get-a-free-valuation#valuation"
                 className="!whitespace-nowrap !px-5 !py-3 !text-[14px] !leading-[18.57px] !font-medium !bg-primary !text-white hover:!bg-navy 2xl:!px-[30px] 2xl:!py-4 2xl:!text-[18px]"
               >
                 Get a free valuation
@@ -167,7 +167,7 @@ export default function Navbar() {
         {/* Sidebar CTA */}
         <div className="shrink-0 border-t border-border p-5">
           <Button
-            href="#valuation"
+            href="/get-a-free-valuation#valuation"
             className="w-full !justify-center !rounded-full"
           >
             Get a free valuation
