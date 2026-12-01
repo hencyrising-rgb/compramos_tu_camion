@@ -15,17 +15,17 @@ export default function TruckTypeTabs() {
       </h2>
 
       {/* Category Tabs */}
-      <div className="mx-auto mt-[30px] flex w-full max-w-[1012px] flex-col items-center justify-between gap-2.5 rounded-[24px] border border-[#CECFD0] bg-white p-2.5 md:flex-row md:gap-4 md:rounded-full md:px-[15px] md:py-[12px]">
+      <div className="mx-auto mt-[30px] flex w-full max-w-[1012px] flex-col items-center justify-between gap-2.5 rounded-[24px] border border-[#CECFD0] bg-white p-2.5 md:flex-row md:gap-[20px] md:rounded-[70px] md:px-[20px] md:py-[15px]">
         {truckTabs.map((tab, i) => (
           <button
             key={tab.name}
             type="button"
             onClick={() => setActive(i)}
             aria-pressed={active === i}
-            className={`w-full flex-1 rounded-full px-4 py-[15px] text-[15px] leading-[18px] font-medium transition-all duration-300 md:max-w-[310px] md:py-[18px] md:text-[17px] ${
+            className={`w-full flex-1 rounded-full px-4 py-[15px] text-[15px] leading-[18px] font-medium transition-all duration-300 md:max-w-[310px] md:py-[20px] md:text-[17px] ${
               active === i
                 ? "bg-[#F17612] text-white "
-                : "bg-[#F4F5F7] text-[#3B3F45] hover:bg-[#E9EAED]"
+                : "bg-[#F3F3F3] text-[#3B3F45] hover:bg-[#E9EAED]"
             }`}
           >
             {tab.name}
@@ -61,7 +61,7 @@ export default function TruckTypeTabs() {
             {/* Button */}
             <Link
               to={item.button.to}
-              className="mt-[30px] mb-[5px] inline-flex w-fit items-center justify-center rounded-full border border-[#092B55] px-[25px] py-[13px] text-[16px] leading-[20px] font-medium text-navy transition-colors hover:bg-navy hover:text-white"
+              className="mt-[30px] mb-[5px] inline-flex w-fit items-center justify-center rounded-[90px] border border-[#092B55] px-[30px] py-[16px] text-[16px] leading-[18.57px] font-medium text-navy transition-colors hover:bg-navy hover:text-white"
             >
               {item.button.label}
             </Link>

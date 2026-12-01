@@ -64,7 +64,7 @@ export default function TruckTypeDetail() {
 
       <Section>
         <SectionTitle center tag={t.simplerTag} title={t.simplerTitle} />
-        <FeatureGrid items={features} cols={4} variant="white" />
+        <FeatureGrid items={features} cols={4} variant="white" gapX="gap-[24px]" />
       </Section>
 
       <TruckCategories />

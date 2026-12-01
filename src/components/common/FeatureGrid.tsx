@@ -86,7 +86,7 @@ export default function FeatureGrid({
             <h3
               className={`${
                 variant === "plain"
-                  ? "text-[20px] leading-[20px] font-semibold text-navy"
+                  ? "text-[18px] leading-[22px] md:text-[20px] md:leading-[20px] font-semibold text-navy"
                   : "mt-[20px] text-[20px] leading-[26px] font-semibold text-[#111827]"
               } ${titleClassName} ${itemTitleClass || ""}`}
             >

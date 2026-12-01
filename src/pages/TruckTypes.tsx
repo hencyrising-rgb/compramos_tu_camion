@@ -91,7 +91,7 @@ export default function TruckTypes() {
                   <Icon size={21} strokeWidth={2} />
                 </span>
                 <div>
-                  <h3 className="text-[20px] leading-6 font-medium text-dark">{title}</h3>
+                  <h3 className="text-[20px] leading-[20px] font-medium text-dark">{title}</h3>
                   <p className="mt-4 text-[16px] leading-[28px] text-[#3B3F45]">{text}</p>
                 </div>
               </div>
