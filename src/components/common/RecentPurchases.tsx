@@ -16,7 +16,7 @@ export default function RecentPurchases({
   bg = "white",
 }: Props) {
   return (
-    <Section bg={bg} className="pb-[110px]">
+    <Section bg={bg} className=" pb-18 md:pb-[110px]">
       <SectionTitle
         tag="Recent purchases"
         title={title}

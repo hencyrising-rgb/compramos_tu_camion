@@ -9,7 +9,7 @@ import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
 import PillCheckList from "../components/common/PillCheckList";
-import bg from "../assets/background3.png";
+import bg from "../assets/hero-background/background3.png";
 import truck from "../assets/truck3.png";
 import team from "../assets/team.png";
 import icon1 from "../assets/SVG (9).png"
@@ -54,7 +54,7 @@ export default function SpecialSellingSituations() {
         badges={["Flexible Solutions", "Expert Guidance", "Hassle-Free Process"]}
       />
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <ImageText
           imageLeft
           tag="Support when you need it"
@@ -65,12 +65,12 @@ export default function SpecialSellingSituations() {
         />
       </Section>
 
-      <Section bg="light" className="pb-[110px]">
+      <Section bg="light" className="pb-18 md:pb-[110px]">
   <SectionTitle center tag="How we can help" title="Solutions for Different Selling Situations" />
   <SituationCards items={situations} />
 </Section>
 
-      <Section className="pb-[110px]">
+      <Section className="pb-18 md:pb-[110px]">
         <ImageText
           tag="Your business, your needs"
           title="Every Situation Deserves a Clear Explanation"

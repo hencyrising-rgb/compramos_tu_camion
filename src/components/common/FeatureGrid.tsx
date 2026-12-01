@@ -41,7 +41,7 @@ export default function FeatureGrid({
 }: Props) {
   return (
     <div
-      className={`grid grid-cols-1 items-start gap-x-6 gap-y-10 ${colClass[cols]} ${
+      className={`grid grid-cols-1 items-start gap-x-3 gap-y-4 md:gap-x-6 md:gap-y-10 ${colClass[cols]} ${
         cols === 4 ? "lg:[&>div:nth-child(even)]:mt-10" : ""
       }`}
     >

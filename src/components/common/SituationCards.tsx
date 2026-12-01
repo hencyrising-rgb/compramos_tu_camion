@@ -6,7 +6,7 @@ type Props = {
 
 export default function SituationCards({ items }: Props) {
   return (
-    <div className="grid grid-cols-1 gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 md:gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
       {items.map(({ icon: Icon, image, iconColor, title, text, button }, index) => (
         // Cell: on desktop the even cards are pushed down 40px and the odd
         // cards get 40px at the bottom, so every card ends up the same height.

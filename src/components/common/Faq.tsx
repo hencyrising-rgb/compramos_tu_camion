@@ -9,7 +9,7 @@ export default function Faq({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <Section className="mb-[110px]">
+    <Section className="mb-18 md:mb-[110px]">
       <div className="grid gap-[64px] lg:grid-cols-[1fr_2fr]">
         <div>
           <Tag>FAQs</Tag>
@@ -22,7 +22,7 @@ export default function Faq({ items }: { items: FaqItem[] }) {
             <div key={q}>
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="flex w-full items-center justify-between gap-4 py-[20px] text-left text-[16px] leading-[16px] font-medium text-[#3B3F45]"
+                className="flex w-full items-center justify-between gap-4 py-[20px] text-left text-[16px] leading-[20px] md:leading-[16px] font-medium text-[#3B3F45]"
               >
                 {q}
                 {open === i ? <Minus size={14} color="#F17612" /> : <Plus size={14} color="#9D9FA2" />}

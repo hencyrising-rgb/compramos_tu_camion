@@ -13,12 +13,16 @@ export default function PillCheckList({
   className = "",
 }: Props) {
   return (
-    <ul className={`flex flex-row flex-wrap !gap-[15px] ${className}`}>
+    <ul
+      className={`flex w-full flex-row flex-wrap items-center gap-2 sm:gap-3 md:gap-[15px] ${className}`}
+    >
       {items.map((item) => (
         <li
           key={item}
-          className={`flex w-fit max-w-full items-center gap-2 rounded-full px-3 py-3 text-[11px] leading-4 sm:px-4 sm:py-3 sm:text-sm sm:leading-5 md:px-[18px] md:py-[12px] md:text-[15px] lg:px-[20px] lg:py-[15px] xl:text-[18px] xl:leading-[18px] ${
-            light ? "bg-white/10 text-white" : "bg-light text-navy"
+          className={`flex w-fit max-w-full min-w-0 min-h-[40px] items-center gap-2 rounded-full px-3 py-2 text-[11px] leading-4 sm:min-h-[44px] sm:px-4 sm:py-3 sm:text-sm sm:leading-5 md:px-[18px] md:py-[12px] md:text-[15px] lg:px-[20px] lg:py-[15px] xl:text-[18px] xl:leading-[18px] ${
+            light
+              ? "border border-[#FFFFFF1A] bg-[#FFFFFF0D] text-white"
+              : "bg-light text-navy"
           }`}
         >
           <CircleCheck
@@ -26,7 +30,7 @@ export default function PillCheckList({
             className="shrink-0 text-primary"
           />
 
-          <span className="whitespace-nowrap">
+          <span className="min-w-0 whitespace-normal break-words sm:whitespace-nowrap">
             {item}
           </span>
         </li>

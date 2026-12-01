@@ -12,7 +12,7 @@ import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
 import { defaultFaqs } from "../data/common";
 import PillCheckList from "../components/common/PillCheckList";
-import bg from "../assets/background7.png"
+import bg from "../assets/hero-background/background7.png"
 import image from "../assets/img5.png";
 import truck from "../assets/truck6.png";
 import file from "../assets/Container (7).png";
@@ -94,7 +94,7 @@ export default function AboutUs() {
         </ImageText>
       </Section>
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <SectionTitle center tag="Our expertise" title="Experience That Understands Every Truck" />
         <FeatureGrid items={expertise} cols={4} variant="white" />
       </Section>

@@ -1,15 +1,41 @@
 
 import type { ReactNode } from "react";
+import heroTagBackground from "../../assets/tag-background/hero-tag.png";
+import tagbackground from "../../assets/tag-background/tag.png";
+
+type Props = {
+  children: ReactNode;
+  className?: string;
+  dark?: boolean;
+  hero?: boolean;
+};
 
 export default function Tag({
   children,
   className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+  dark = false,
+  hero = false,
+}: Props) {
+  const selectedImage = hero
+    ? heroTagBackground
+    : dark
+      ? tagbackground
+      : undefined;
+
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full border border-primary/20 bg-[#F17612]/10 px-[15px] py-[10px] text-[10px] md:text-[14px] leading-[14px] font-medium uppercase tracking-[1.2px] text-primary ${className}`}>
+    <span
+      style={
+        selectedImage
+          ? {
+              backgroundImage: `url(${selectedImage})`,
+              backgroundSize: "100% 100%",
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "center",
+            }
+          : undefined
+      }
+      className={`badge text-primary ${className}`}
+    >
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
       {children}
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />

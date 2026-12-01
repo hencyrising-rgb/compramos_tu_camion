@@ -15,12 +15,12 @@ export default function ValuationSection({
     <Section
       bg="navy"
       id="valuation"
-      className="mt-[110px] bg-cover bg-center bg-no-repeat pb-[110px]"
+      className="mt-18 md:mt-[110px] bg-cover bg-center bg-no-repeat pb-18 md:pb-[110px]"
       style={{ backgroundImage: `url(${bgimage})` }}
     >
       <div className="grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <Tag>GET YOUR TRUCK VALUED</Tag>
+          <Tag dark>GET YOUR TRUCK VALUED</Tag>
 
           <h2 className="mt-[15px] text-2xl font-medium text-white md:text-[40px] md:leading-[60px] font-secondary">
             {title}

@@ -7,7 +7,7 @@ import FeatureGrid from "../components/common/FeatureGrid";
 import Steps from "../components/common/Steps";
 import PillCheckList from "../components/common/PillCheckList";
 import Faq from "../components/common/Faq";
-import bg from "../assets/background6.png";
+import bg from "../assets/hero-background/background6.png";
 import handshake from "../assets/step3.png";
 import call from "../assets/SVG (6).png";
 import document from "../assets/document2.png";
@@ -47,12 +47,12 @@ export default function HowItWorks() {
         badges={["No Obligation", "Fast Process", "Anywhere in Spain"]}
       />
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <SectionTitle center tag="How it works" title="Three Steps to Sell Your Truck" text="From the first enquiry to collection, we make selling your truck straightforward." />
         <Steps items={steps} />
       </Section>
 
-      <Section bg="light" className="pb-[110px]">
+      <Section bg="light" className="pb-18 md:pb-[110px]">
         <SectionTitle center tag="Sell with confidence" title="A Straightforward Way to Sell Your Truck" text="We focus on making every step clear, convenient and professional, so you know what to expect from the beginning." />
         <FeatureGrid items={why} cols={4} variant="plain" />
       </Section>

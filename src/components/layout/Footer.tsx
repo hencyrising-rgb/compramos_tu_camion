@@ -1,11 +1,18 @@
+
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Container from "../common/Container";
 import Tag from "../common/Tag";
 import Button from "../common/Button";
 import CheckList from "../common/CheckList";
-import { ADDRESS, EMAIL, PHONE, PHONE_LINK, WHATSAPP_LINK } from "../../data/contact";
-import bg from "../../assets/bg3.png";
+import {
+  ADDRESS,
+  EMAIL,
+  PHONE,
+  PHONE_LINK,
+  WHATSAPP_LINK,
+} from "../../data/contact";
+import bg from "../../assets/footer.png";
 import logo from "../../assets/darklogo.png";
 
 const solutions = [
@@ -24,13 +31,26 @@ const company = [
   { to: "/blog", label: "Blog" },
 ];
 
-function LinkColumn({ title, items }: { title: string; items: { to: string; label: string }[] }) {
+function LinkColumn({
+  title,
+  items,
+}: {
+  title: string;
+  items: { to: string; label: string }[];
+}) {
   return (
-    <div>
-      <h4 className="text-[18px] leading-[18px] font-medium text-white">{title}</h4>
-      <ul className="mt-[25px] space-y-[20px] text-[16px] text-[#E7E7E8] leading-[16px]">
+    <div className="w-full min-w-0">
+      <h4 className="text-base leading-5 font-medium text-white md:text-[18px] md:leading-[18px]">
+        {title}
+      </h4>
+
+      <ul className="mt-4 space-y-3 text-sm leading-5 text-[#E7E7E8] md:mt-[25px] md:space-y-[20px] md:text-[16px] md:leading-[16px]">
         {items.map(({ to, label }) => (
-          <li key={label}><Link to={to} className="hover:text-white">{label}</Link></li>
+          <li key={label} className="min-w-0 break-words">
+            <Link to={to} className="transition-colors hover:text-white">
+              {label}
+            </Link>
+          </li>
         ))}
       </ul>
     </div>
@@ -40,65 +60,101 @@ function LinkColumn({ title, items }: { title: string; items: { to: string; labe
 export default function Footer() {
   return (
     <>
-      {/* "Ready to sell" banner overlapping the footer */}
-     {/* Ready to sell banner overlapping the footer */}
-<Container className="relative z-10 -mb-45">
-  <div
-    className="relative overflow-hidden rounded-3xl bg-navy bg-cover bg-center bg-no-repeat px-4 py-[60px] text-center"
-    style={{ backgroundImage: `url(${bg})` }}
-  >
-    <div className="relative py-0">
-      <Tag>Get started today</Tag>
+      {/* Ready to sell banner */}
+      <Container className="relative z-10 -mb-45 w-full min-w-0">
+        <div
+          className="relative overflow-hidden rounded-3xl bg-navy bg-cover bg-center bg-no-repeat px-4 py-10 text-center sm:py-[60px]"
+          style={{ backgroundImage: `url(${bg})` }}
+        >
+          <div className="relative min-w-0">
+            <Tag>Get started today</Tag>
 
-      <h2 className="mt-[15px] text-2xl leading-[40px] font-medium text-white md:text-[40px] font-secondary">
-        Ready to Sell Your Truck?
-      </h2>
+            <h2 className="mt-[15px] font-secondary text-2xl leading-tight font-medium text-white sm:text-3xl md:text-[40px] md:leading-[60px]">
+              Ready to Sell Your Truck?
+            </h2>
 
-      <p className="mt-[20px] text-[16px] leading-[16px] text-[#E7E7E8]">
-        Tell us about your vehicle and request a free valuation. Our team is ready to assist you.
-      </p>
+            <p className="mx-auto mt-4 max-w-[650px] text-sm leading-6 text-[#E7E7E8] sm:mt-[20px] sm:text-base sm:leading-6">
+              Tell us about your vehicle and request a free valuation. Our team
+              is ready to assist you.
+            </p>
 
-      <div className="mt-[20px] flex flex-wrap justify-center gap-3">
-        <Button variant="success" href={WHATSAPP_LINK}>
-          Chat on WhatsApp
-        </Button>
-        <Button href={PHONE_LINK}>Call Us Today</Button>
-      </div>
+            <div className="mt-5 flex flex-wrap justify-center gap-3 sm:mt-[20px]">
+              <Button variant="success" href={WHATSAPP_LINK}>
+                Chat on WhatsApp
+              </Button>
 
-      <CheckList
-        items={["Professional Valuation", "Clear Process", "Collection Across Spain"]}
-        className="mt-5 justify-center"
-      />
-    </div>
-  </div>
-</Container>
+              <Button href={PHONE_LINK}>Call Us Today</Button>
+            </div>
 
-      <footer className="mx-2 mb-2 rounded-3xl bg-dark pb-[30px] pt-[224px] text-white/70">
-        <Container>
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[2fr_1.5fr_1fr_1.5fr]">
-            <div>
-              <img src={logo} alt="Compramos Tu Camión" className="h-[60px]" />
-              <p className="mt-[20px] max-w-[408px] text-[16px] leading-[28px]">
-                Used truck buying specialists in Spain. We assist private owners, operators and transport companies with the sale of commercial vehicles.
+            <CheckList
+              items={[
+                "Professional Valuation",
+                "Clear Process",
+                "Collection Across Spain",
+              ]}
+              className="mt-5 justify-center gap-x-4 gap-y-3"
+            />
+          </div>
+        </div>
+      </Container>
+
+      {/* Footer */}
+      <footer className="mx-2 mb-2 w-auto min-w-0 overflow-hidden rounded-3xl bg-dark pb-6 pt-[190px] text-white/70 sm:pt-[224px] md:pb-[30px]">
+        <Container className="w-full min-w-0">
+          <div className="grid w-full min-w-0 grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-[2fr_1.5fr_1fr_1.5fr]">
+            {/* About */}
+            <div className="w-full min-w-0">
+              <img
+                src={logo}
+                alt="Compramos Tu Camión"
+                className="h-auto w-full max-w-[220px] object-contain object-left sm:max-w-[240px] md:h-[60px] md:w-auto"
+              />
+
+              <p className="mt-4 max-w-[408px] break-words text-sm leading-6 md:mt-[20px] md:text-base md:leading-[28px]">
+                Used truck buying specialists in Spain. We assist private
+                owners, operators and transport companies with the sale of
+                commercial vehicles.
               </p>
             </div>
 
+            {/* Selling Solutions */}
             <LinkColumn title="Selling Solutions" items={solutions} />
+
+            {/* Company */}
             <LinkColumn title="Company" items={company} />
 
-            <div>
-              <h4 className="text-[18px] leading-[18px] font-medium text-white">Contact</h4>
-              <ul className="mt-[25px] space-y-[20px] text-[16px] leading-[20px] text-[#E7E7E8]">
-                <li className="flex gap-2"><Phone size={20} className="shrink-0" /> {PHONE}</li>
-                <li className="flex gap-2"><Mail size={20} className="shrink-0" /> {EMAIL}</li>
-                <li className="flex gap-2"><MapPin size={20} className="shrink-0" /> {ADDRESS}</li>
+            {/* Contact */}
+            <div className="w-full min-w-0">
+              <h4 className="text-base leading-5 font-medium text-white md:text-[18px] md:leading-[18px]">
+                Contact
+              </h4>
+
+              <ul className="mt-4 space-y-4 text-sm leading-5 text-[#E7E7E8] md:mt-[25px] md:space-y-[20px] md:text-base md:leading-[20px]">
+                <li className="flex min-w-0 items-start gap-2">
+                  <Phone size={18} className="mt-0.5 shrink-0" />
+                  <span className="min-w-0 break-words">{PHONE}</span>
+                </li>
+
+                <li className="flex min-w-0 items-start gap-2">
+                  <Mail size={18} className="mt-0.5 shrink-0" />
+                  <span className="min-w-0 break-all">{EMAIL}</span>
+                </li>
+
+                <li className="flex min-w-0 items-start gap-2">
+                  <MapPin size={18} className="mt-0.5 shrink-0" />
+                  <span className="min-w-0 break-words">{ADDRESS}</span>
+                </li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-[30px] flex flex-col justify-between gap-3 border-t border-white/10 pt-[30px] text-[14px] leading-[14px] sm:flex-row">
-            <p>© 2026 Compramos Tu Camion. All rights reserved.</p>
-            <div className="flex gap-[24px] text-[14px]">
+          {/* Copyright */}
+          <div className="mt-8 flex min-w-0 flex-col justify-between gap-4 border-t border-white/10 pt-6 text-xs leading-5 sm:flex-row sm:items-center md:mt-[30px] md:pt-[30px] md:text-[14px] md:leading-[14px]">
+            <p className="min-w-0 break-words">
+              © 2026 Compramos Tu Camion. All rights reserved.
+            </p>
+
+            <div className="flex min-w-0 flex-wrap gap-x-5 gap-y-3 text-xs md:gap-[24px] md:text-[14px]">
               <Link to="/privacy-policy">Privacy Policy</Link>
               <Link to="/legal-notice">Legal Notice</Link>
               <Link to="/cookie-policy">Cookie Policy</Link>

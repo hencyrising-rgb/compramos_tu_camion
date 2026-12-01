@@ -8,7 +8,7 @@ import Manufacturers from "../components/common/Manufacturers";
 import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Faq from "../components/common/Faq";
-import bg from "../assets/background5.png";
+import bg from "../assets/hero-background/background5.png";
 import document from "../assets/document.png";
 import image from "../assets/Container (4).png";
 import icon from "../assets/step1.png";
@@ -126,7 +126,7 @@ export default function DocumentsRequired() {
 
       <Manufacturers />
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <SectionTitle center tag="For business sellers" title="Documentation for Company-Owned Trucks" />
         <FeatureGrid items={company} cols={3} variant="gray"
         titleClassName="!leading-[32px]" />

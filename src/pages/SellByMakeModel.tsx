@@ -13,7 +13,7 @@ import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
-import bg from "../assets/background4.png";
+import bg from "../assets/hero-background/background4.png";
 import image from "../assets/image2.png";
 import truck from "../assets/Mask group (3).png";
 import truck2 from "../assets/Mask group (5).png";
@@ -106,7 +106,7 @@ export default function SellByMakeModel() {
         badges={["All Major Brands", "Fair Valuation", "Fast Payment"]}
       />
 
-      <Section className="pb-[110px]">
+      <Section className="pb-18 md:pb-[110px]">
         <ImageText
           tag="Truck valuation by brand"
           title="Find the Right Starting Point for Your Truck"
@@ -118,7 +118,7 @@ export default function SellByMakeModel() {
 
      <Section
   bg="light"
-  className="overflow-hidden pb-[110px]"
+  className="overflow-hidden pb-18 md:pb-[110px]"
   style={{
     backgroundImage:
       "radial-gradient(50% 214.91% at 50% 50%, #E7E7E8 0%, #F3F3F3 55%, rgba(243, 243, 243, 0) 100%)",
@@ -171,7 +171,7 @@ export default function SellByMakeModel() {
 </Section>
 
 
-      <Section className="pb-[110px] ">
+      <Section className="pb-18 md:pb-[110px] ">
         <SectionTitle center tag="Popular models" title="The ranges and models we search for most" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {models.map((m) => <ImageCard 

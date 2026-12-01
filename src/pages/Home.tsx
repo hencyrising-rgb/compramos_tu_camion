@@ -16,7 +16,7 @@ import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
 import { PHONE_LINK } from "../data/contact";
-import hero from "../assets/Hero1.png";
+import hero from "../assets/hero-background/background.png";
 import card1 from "../assets/card1.png";
 import card2 from "../assets/card2.png";
 import card3 from "../assets/card3.png";
@@ -165,7 +165,7 @@ export default function Home() {
             <p className="mt-[15px] text-[14px] leading-[20px] text-[#3B3F45] md:text-[16px] md:leading-[28px]">With over 20 years of experience in the automotive sector, we specialise in professional truck valuations. Our experience ensures a fast, reliable service.</p>
             <Button to="/about-us" className="mt-[30px]">About Us</Button>
           </div>
-          <div className="grid gap-[24px] sm:grid-cols-3">
+          <div className="grid gap-4 md:gap-[24px] sm:grid-cols-3">
             {situations.map((s) => <ImageCard key={s.title} {...s} 
             className="px-[10px] pt-[10px] pb-[20px]"
             titleClassName="mt-[20px] px-[5px]"
@@ -193,7 +193,7 @@ export default function Home() {
     action={<Button href="#valuation">I Want to Sell My Truck</Button>}
   />
 
-  <div className="grid grid-cols-1 gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
+  <div className="grid grid-cols-1 gap-4 md:gap-[24px] sm:grid-cols-2 lg:grid-cols-4">
     {recent.map((truck) => (
       <TruckCard key={truck.title} {...truck} />
     ))}
@@ -203,9 +203,9 @@ export default function Home() {
       <Testimonials text="Discover what customers have to say about their experience selling a truck with us." />
 
       <Section bg="light" 
-      className="pb-[110px]">
+      className="pb-18 md:pb-[110px]">
         <SectionTitle tag="Vehicle categories" title="We Buy Different Types of Trucks" text="From heavy-duty vehicles to specialised commercial trucks, we purchase a wide range of vehicles across Spain. Explore the truck categories we buy." action={<Button to="/truck-types">Explore Truck Types</Button>} />
-       <div className="grid grid-cols-2 gap-[24px] lg:grid-cols-4">
+       <div className="grid grid-cols-2 gap-4 md:gap-[24px] lg:grid-cols-4">
   {truckCategories.map((t) => (
     <ImageTile
       key={t.title}
@@ -246,11 +246,12 @@ export default function Home() {
     
     <Section
   bg="navy"
-  className="mt-[110px] bg-cover bg-center bg-no-repeat pb-[110px]"
+  className="mt-18 md:mt-[110px] bg-cover bg-center bg-no-repeat pb-18 md:pb-[110px]"
   style={{ backgroundImage: `url(${Bg})` }}
 >
   <ImageText
     dark
+    darkTag
     tag="Nationwide collection"
     title="We Collect Commercial Trucks Across Spain"
     text="Selling your truck shouldn't depend on where it's located. We help coordinate vehicle collection across Spain, making the process easier from valuation to collection."

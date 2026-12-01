@@ -159,6 +159,20 @@
     background-color: #092B55;
     border-color: #092B55;
   }
+  /* Badge */
+.badge {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  background-color: rgba(241, 118, 18, 0.05);
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  border-radius: 9999px;
+  gap: 8px;
+  padding: 8px 15px;
+}
 
   /* Tablet */
   @media (min-width: 640px) {

@@ -16,7 +16,7 @@ import CtaBanner from "../components/common/CtaBanner";
 import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
-import bg from "../assets/background9.png";
+import bg from "../assets/hero-background/background9.png";
 import image from "../assets/image9.png";
 import image2 from "../assets/image-5.png";
 import step1 from "../assets/SVG (7).png";
@@ -56,7 +56,7 @@ export default function TruckTypes() {
         badges={["All Truck Types", "Expert Valuation", "Professional Support"]}
       />
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <ImageText
           imageLeft
           tag="Find your truck category"
@@ -69,7 +69,7 @@ export default function TruckTypes() {
 
       <TruckTypeTabs />
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <SectionTitle center tag="Find your vehicle" title="Explore Specific Truck Types" />
         <TruckLinkGrid />
       </Section>

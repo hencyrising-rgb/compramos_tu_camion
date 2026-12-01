@@ -13,17 +13,15 @@ type Props = {
 };
 
 const styles = {
-  primary:
-    "bg-primary text-white hover:bg-navy text-[12px] px-[15px] py-2 md:px-[30px] md:py-4 md:text-[18px] leading-[18.57px] font-medium",
+  primary: "bg-primary text-white hover:bg-navy",
 
   outline:
-    "border border-white/70  text-white hover:bg-white/10  py-[16px] px-[30px] text-[14px] leading-[14px] lg:text-[18px] lg:leading-[18px]",
+    "border border-white/70 text-white hover:bg-white/10",
 
   outlineDark:
-    "text-navy hover:bg-navy hover:text-white py-[16px] px-[30px] text-[14px] leading-[14px] lg:text-[18px] lg:leading-[18px] border border-[#092B55]",
+    "border border-[#092B55] text-navy hover:bg-navy hover:text-white",
 
-  success:
-    "bg-success text-white hover:opacity-90 py-[16px] px-[30px] text-[14px] leading-[14px] lg:text-[18px] lg:leading-[18px]",
+  success: "bg-success text-white hover:opacity-90",
 };
 
 export default function Button({
@@ -41,8 +39,16 @@ export default function Button({
     justify-center
     gap-2
     rounded-full
+    px-[15px]
+    py-2
+    text-[12px]
+    leading-[18.57px]
+    font-medium
     transition-all
     duration-300
+    md:px-[30px]
+    md:py-4
+    md:text-[18px]
     ${styles[variant]}
     ${className}
   `;
@@ -73,3 +79,4 @@ export default function Button({
     </button>
   );
 }
+  

@@ -11,7 +11,7 @@ import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
 import { defaultFaqs } from "../data/common";
-import bg from "../assets/background8.png";
+import bg from "../assets/hero-background/background8.png";
 import PillCheckList from "../components/common/PillCheckList";
 import image from "../assets/image 49.png";
 import icon from "../assets/SVG (14).png";
@@ -50,7 +50,7 @@ export default function GetFreeValuation() {
         badges={["Professional Valuation", "No Obligation", "Secure Selling Process"]}
       />
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <ImageText
           imageLeft
           tag="Used truck valuation"
@@ -74,7 +74,7 @@ export default function GetFreeValuation() {
         <FeatureGrid items={why} cols={4} variant="white" />
       </Section>
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <SectionTitle center tag="Our valuation process" title="How Does Our Truck Valuation Work?" />
         <Steps items={steps} cols={4} />
       </Section>

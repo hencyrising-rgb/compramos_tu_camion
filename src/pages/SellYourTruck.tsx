@@ -108,7 +108,7 @@ export default function SellYourTruck() {
       </Section>
 
       
-<Section className="mb-[110px]">
+<Section className="mb-18 md:mb-[110px]">
   <div className="grid grid-cols-1 items-center gap-[25px] lg:grid-cols-[449px_minmax(0,1fr)]">
   
 

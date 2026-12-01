@@ -1,3 +1,4 @@
+
 import type { ReactNode } from "react";
 import Tag from "./Tag";
 import Button from "./Button";
@@ -9,19 +10,21 @@ type Props = {
   image?: string;
   imageLeft?: boolean;
   dark?: boolean;
-  button?: { label: string; to?: string; href?: string }; // no `to` / `href` = scroll to #valuation
+  darkTag?: boolean;
+  button?: { label: string; to?: string; href?: string };
   children?: ReactNode;
   contentClassName?: string;
   imageClassName?: string;
 };
 
-export default function   ImageText({
+export default function ImageText({
   tag,
   title,
   text,
   image,
   imageLeft,
   dark,
+  darkTag = false,
   button,
   children,
   contentClassName = "",
@@ -35,7 +38,7 @@ export default function   ImageText({
           imageLeft ? "lg:order-2" : "lg:order-1"
         } ${contentClassName}`}
       >
-        {tag && <Tag>{tag}</Tag>}
+        {tag && <Tag dark={darkTag}>{tag}</Tag>}
 
         <h2
           className={`mt-[15px] font-secondary text-2xl leading-tight font-medium sm:text-3xl md:text-[40px] md:leading-[60px] ${
@@ -74,7 +77,7 @@ export default function   ImageText({
         <img
           src={image}
           alt={title}
-          className={`order-2 block aspect-[4/3] w-full min-w-0 rounded-2xl object-cover lg:h-[400px] lg:flex-none xl:h-[470px] xl:w-[710px] xl:max-w-[710px] ${
+          className={`order-2 block aspect-[4/3] w-full min-w-0 rounded-2xl object-cover lg:h-[400px] lg-w-[600px] lg:flex-none xl:h-[470px] xl:w-[710px] xl:max-w-[710px] ${
             imageLeft ? "lg:order-1" : "lg:order-2"
           } ${imageClassName}`}
         />

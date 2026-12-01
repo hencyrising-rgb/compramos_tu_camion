@@ -1,15 +1,15 @@
 
-import Customer1 from "../assets/Customer.png";
-import Customer2 from "../assets/Customer2.png";
-import Customer3 from "../assets/customer3.png";
+import Customer1 from "../assets/customer/Customer.png";
+import Customer2 from "../assets/customer/Customer2.png";
+import Customer3 from "../assets/customer/customer3.png";
 
-import icon from "../assets/MANUFACTURERS (1).png";
-import icon2 from "../assets/MANUFACTURERS (2).png";
-import icon3 from "../assets/MANUFACTURERS (3).png";
-import icon4 from "../assets/MANUFACTURERS (4).png";
-import icon5 from "../assets/MANUFACTURERS (5).png";
-import icon6 from "../assets/MANUFACTURERS (6).png";
-import icon7 from "../assets/MANUFACTURERS (7).png";
+import icon from "../assets/Manufacturers/MANUFACTURERS (1).png";
+import icon2 from "../assets/Manufacturers/MANUFACTURERS (2).png";
+import icon3 from "../assets/Manufacturers/MANUFACTURERS (3).png";
+import icon4 from "../assets/Manufacturers/MANUFACTURERS (4).png";
+import icon5 from "../assets/Manufacturers/MANUFACTURERS (5).png";
+import icon6 from "../assets/Manufacturers/MANUFACTURERS (6).png";
+import icon7 from "../assets/Manufacturers/MANUFACTURERS (7).png";
 
 import recent from "../assets/recent.png";
 import recent2 from "../assets/recent2.png";

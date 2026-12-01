@@ -13,7 +13,7 @@ export default function Testimonials({ text }: { text?: string }) {
   const repeatedTestimonials = [...testimonials, ...testimonials];
 
   return (
-    <Section className="pb-[110px]">
+    <Section className="pb-18 md:pb-[110px]">
       <SectionTitle
         center
         tag="Trusted by truck owners"

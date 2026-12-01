@@ -1,6 +1,6 @@
 
 import Hero from "../components/common/Hero";
-import hero from "../assets/Hero2.png";
+import hero from "../assets/hero-background/background10.png";
 import Section from "../components/common/Section";
 import SectionTitle from "../components/common/SectionTitle";
 import ImageText from "../components/common/ImageText";
@@ -66,7 +66,7 @@ export default function CollectionAcrossSpain() {
         badges={["Nationwide Coverage", "Professional Valuation", "Trusted Truck Buyers"]}
       />
 
-      <Section className="mb-[110px]">
+      <Section className="mb-18 md:mb-[110px]">
         <ImageText
           tag="Our service area"
           title="Where to Sell Your Used Truck with Confidence"
@@ -79,11 +79,11 @@ export default function CollectionAcrossSpain() {
         />
       </Section>
 
-      <Section bg="light" className="pb-[110px]">
+      <Section bg="light" className="pb-18 md:pb-[110px]">
         <SectionTitle center tag="Why choose us" title="Why Sell Your Truck to Us?" />
         <FeatureGrid items={why} cols={4} variant="white" />
       </Section>
-<Section className="mb-[110px]">
+<Section className="mb-18 md:mb-[110px]">
   <SectionTitle
     center
     tag="Why sell directly to us?"

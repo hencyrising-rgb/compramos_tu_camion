@@ -1,15 +1,15 @@
-import tab1 from "../assets/tab1.png";
-import tab2 from "../assets/tab2.png";
-import tab3 from "../assets/tab3.png";
-import tab4 from "../assets/tab4.png";
-import tab5 from "../assets/tab5.png";
-import tab6 from "../assets/tab6.png";
-import tab7 from "../assets/tab7.png";
-import tab8 from "../assets/tab8.png";
-import tab9 from "../assets/tab9.png";
-import tab10 from "../assets/tab10.png";
-import tab11 from "../assets/tab11.png";
-import tab12 from "../assets/tab12.png";
+import tab1 from "../assets/Types of Trucks/tab1.png";
+import tab2 from "../assets/Types of Trucks/tab2.png";
+import tab3 from "../assets/Types of Trucks/tab3.png";
+import tab4 from "../assets/Types of Trucks/tab4.png";
+import tab5 from "../assets/Types of Trucks/tab5.png";
+import tab6 from "../assets/Types of Trucks/tab6.png";
+import tab7 from "../assets/Types of Trucks/tab7.png";
+import tab8 from "../assets/Types of Trucks/tab8.png";
+import tab9 from "../assets/Types of Trucks/tab9.png";
+import tab10 from "../assets/Types of Trucks/tab10.png";
+import tab11 from "../assets/Types of Trucks/tab11.png";
+import tab12 from "../assets/Types of Trucks/tab12.png";
 // Data used by the Truck Types page, the category tiles and the link grid
 
 const photo = (slug: string) => `/images/truck-types/${slug}.jpg`;

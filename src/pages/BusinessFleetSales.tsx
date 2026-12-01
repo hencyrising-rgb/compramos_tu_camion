@@ -9,7 +9,7 @@ import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
 
-import bg from "../assets/flatbg.png";
+import bg from "../assets/hero-background/background1.png";
 import truck from "../assets/truck.png";
 import svg from "../assets/SVG (1).png";
 import svg1 from "../assets/SVG (2).png";
@@ -100,7 +100,7 @@ export default function BusinessFleetSales() {
 </Section>
 
       <Section 
-      className="mb-[110px]">
+      className="mb-18 md:mb-[110px]">
   <ImageText
     imageLeft
     tag="Your business, your needs"

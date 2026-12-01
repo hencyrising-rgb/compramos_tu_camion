@@ -36,15 +36,15 @@ export default function Hero({
           className="absolute inset-0 z-0 h-full w-full object-cover"
         />
       )}
+
       <div className="absolute inset-0 z-10 bg-transparent" />
 
       {/* Hero Content */}
       <Container className="relative z-20 flex min-h-[520px] items-start justify-center pb-10 pt-24 text-center md:items-center md:justify-start md:pb-16 md:pt-32 md:text-left lg:min-h-[910px]">
         <div className="mx-auto max-w-[360px] md:mx-0 md:max-w-[689px]">
-          <Tag className="mt-[15px]">
-            {tag}
-          </Tag>
-
+          <Tag hero className="mt-[15px] text-primary">
+  {tag}
+</Tag>
           <h1 className="mt-3 font-secondary text-[25px] leading-[1.3] text-white md:mt-[25px] md:text-[48px] md:leading-[56px]">
             <span className="block">{title}</span>
 
@@ -62,16 +62,15 @@ export default function Hero({
           <div className="mt-5 flex flex-wrap justify-center gap-3 md:mt-[35px] md:justify-start">
             <Button href="#valuation">{primaryLabel}</Button>
 
-            {secondary && (
-              <Button
-                variant="outline"
-                to={secondary.to}
-                href={secondary.href}
-                className="px-[30px] py-[16px] text-[18px] leading-[18px]"
-              >
-                {secondary.label}
-              </Button>
-            )}
+           {secondary && (
+  <Button
+    variant="outline"
+    to={secondary.to}
+    href={secondary.href}
+  >
+    {secondary.label}
+  </Button>
+)}
           </div>
 
           <CheckList

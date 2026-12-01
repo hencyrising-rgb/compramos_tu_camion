@@ -8,7 +8,7 @@ export default function TruckTypeTabs() {
   const [active, setActive] = useState(0);
 
   return (
-    <Section bg="light" id="types" className="pb-[110px]">
+    <Section bg="light" id="types" className="pb-18 md:pb-[110px]">
       {/* Section Heading */}
       <h2 className="text-center font-secondary text-[28px] leading-[38px] font-semibold text-navy md:text-[32px] md:leading-[42px]">
         Explore the Types of Trucks We Buy
