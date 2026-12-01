@@ -55,11 +55,11 @@ export default function Steps({ items, cols = 3 }: Props) {
           
           />
 
-          <h3 className="mt-4 text-[20px] font-semibold text-dark leading-[20px]">
+          <h3 className="mt-4 text-[20px] font-medium text-dark leading-[20px]">
             {title}
           </h3>
 
-          <p className="mx-auto mt-2 max-w-xs text-[16px] leading-[28px] text-gray">
+          <p className="mx-auto mt-2 max-w-[420px] text-[16px] leading-[28px] text-[#3B3F45]">
             {text}
           </p>
           </div>

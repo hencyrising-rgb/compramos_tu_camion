@@ -52,7 +52,7 @@ export default function ImageText({
           <p
             key={p}
             className={`mt-[15px] text-sm leading-7 sm:text-base ${
-              dark ? "text-[#E7E7E8]" : "text-gray"
+              dark ? "text-[#E7E7E8]" : "text-[#3B3F45]"
             }`}
           >
             {p}
