@@ -1,5 +1,4 @@
 
-import { CircleCheck } from "lucide-react";
 
 type Props = {
   items: string[];
