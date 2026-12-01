@@ -31,7 +31,7 @@ const expertise = [
 ];
 
 const values = [
-  { icon: Eye, title: "Absolute Transparency", text: "We explain our valuation approach and communicate the relevant conditions clearly, helping sellers make informed decisions without surprises." },
+  { icon: Eye, title: "Absolute Transparency", text: "We explain our valuation approach and communicate the relevant conditions, informed decisions without surprises." },
   { icon: Zap, title: "Speed and Agility", text: "We aim to make the process efficient, coordinating the valuation and the next steps without unnecessary complexity or delay." },
   { icon: Award, title: "Technical Professionalism", text: "We consider each vehicle's configuration, condition and equipment to ensure a suitable valuation, not just its age or mileage." },
 ];
@@ -83,20 +83,23 @@ export default function AboutUs() {
           ]}
           image={truck}
         >
-          <div className="grid grid-cols-3 gap-4 border-t border-border pt-5">
-            {stats.map(([value, label]) => (
-              <div key={label}>
-                <p className="text-xl font-semibold text-primary">{value}</p>
-                <p className="text-xs">{label}</p>
-              </div>
-            ))}
-          </div>
+         <div className="grid grid-cols-3 gap-4 border-t border-[#E7E7E8] pt-[27px]">
+  {stats.map(([value, label]) => (
+    <div
+      key={label}
+      className="relative pr-3 sm:pr-6 after:absolute after:right-0 after:top-1/2 after:h-10 after:w-px after:-translate-y-1/2 after:bg-[#E7E7E8] last:after:hidden"
+    >
+      <p className="text-[24px] leading-[24px] font-semibold text-primary">{value}</p>
+      <p className="mt-[4px] text-[14px] leading-[14px] text-[#6C6F73]">{label}</p>
+    </div>
+  ))}
+</div>
         </ImageText>
       </Section>
 
       <Section className="mb-18 md:mb-[110px]">
         <SectionTitle center tag="Our expertise" title="Experience That Understands Every Truck" />
-        <FeatureGrid items={expertise} cols={4} variant="white" />
+        <FeatureGrid items={expertise} cols={4} variant="white" gapX="gap-[24px]" />
       </Section>
 
       <CtaBanner
@@ -106,7 +109,7 @@ export default function AboutUs() {
 
       <Section>
         <SectionTitle center tag="What guides us" title="The Values Behind Every Truck Purchase" />
-        <FeatureGrid items={values} cols={3} variant="gray" />
+        <FeatureGrid items={values} cols={3} variant="gray" gapX="gap-[24px]"/>
       </Section>
 
       <Section>
