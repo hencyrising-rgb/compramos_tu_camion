@@ -12,7 +12,7 @@ export default function Layout() {
   }, [pathname]);
 
   return (
-    <div className="relative">
+    <div className="relative">  
       <Navbar />
       <main>
         <Outlet />

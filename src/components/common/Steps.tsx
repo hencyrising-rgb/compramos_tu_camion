@@ -55,7 +55,7 @@ export default function Steps({ items, cols = 3 }: Props) {
           
           />
 
-          <h3 className="mt-4 text-[20px] font-medium text-dark leading-[20px]">
+          <h3 className="mt-[15px] text-[20px] font-medium text-dark leading-[20px]">
             {title}
           </h3>
 

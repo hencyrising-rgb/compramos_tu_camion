@@ -2,9 +2,11 @@
 import { Link } from "react-router-dom";
 import Button from "../components/common/Button";
 import { PHONE_LINK, WHATSAPP_LINK } from "../data/contact";
+import Container from "../components/common/Container";
 
 export default function Thankyou() {
   return (
+    <Container>
     <section className="flex min-h-[345px] flex-col items-center px-4 pb-10 pt-[105px] pb-[229px] text-center sm:pt-[260px]">
       {/* Success Icon */}
       <svg
@@ -26,13 +28,13 @@ export default function Thankyou() {
       </h1>
 
       {/* Description */}
-      <p className="mt-[20px] max-w-[500px] text-[16px] leading-[28px] text-gray">
+      <p className="mt-[20px] max-w-[800px] text-[16px] leading-[28px] text-gray">
         Your Truck Details Are Safely With Us. Our Team Will Review Your
         Information And Get Back To You With The Next Steps.
       </p>
 
       {/* Action Buttons */}
-      <div className="mt-4 flex flex-wrap justify-center gap-2">
+      <div className="mt-[40px] flex flex-wrap justify-center gap-[20px]">
         <Button
           href={WHATSAPP_LINK}
         >
@@ -51,10 +53,11 @@ export default function Thankyou() {
       {/* Back Home */}
       <Link
         to="/"
-        className="mt-5 text-[18px] leading-[16px] text-navy underline"
+        className="mt-[20px] text-[18px] leading-[16px] text-navy underline"
       >
         Back To Home
       </Link>
     </section>
+    </Container>
   );
 }

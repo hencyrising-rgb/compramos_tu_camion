@@ -2,12 +2,14 @@
 import type { ReactNode } from "react";
 import heroTagBackground from "../../assets/tag-background/hero-tag.png";
 import tagbackground from "../../assets/tag-background/tag.png";
+import ctatag from "../../assets/tag-background/cta-tag.png";
 
 type Props = {
   children: ReactNode;
   className?: string;
   dark?: boolean;
   hero?: boolean;
+  cta?: boolean;
 };
 
 export default function Tag({
@@ -15,12 +17,15 @@ export default function Tag({
   className = "",
   dark = false,
   hero = false,
+  cta = false,
 }: Props) {
   const selectedImage = hero
     ? heroTagBackground
-    : dark
-      ? tagbackground
-      : undefined;
+    : cta
+      ? ctatag
+      : dark
+        ? tagbackground
+        : undefined;
 
   return (
     <span

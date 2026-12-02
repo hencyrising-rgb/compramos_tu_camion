@@ -21,8 +21,8 @@ export default function ImageTile({
 
       <div className="absolute inset-0 bg-[linear-gradient(360deg,rgba(0,0,0,0.8)_20.59%,rgba(0,0,0,0.1)_80%)]" />
 
-      <div className="absolute inset-x-0 bottom-0 p-5">
-        <h3 className="text-[18px] font-semibold leading-[18px] text-white">
+      <div className="absolute inset-x-0 bottom-0 p-2 md:p-5">
+        <h3 className="text-[12px] font-semibold leading-[18px] md:text-[18px] text-white">
           {title}
         </h3>
 

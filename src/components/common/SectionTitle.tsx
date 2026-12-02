@@ -35,7 +35,7 @@ export default function SectionTitle({
         {text && (
           <p
             className={`mt-[15px] text-[16px] leading-[28px] ${
-              light ? "text-white/80" : "text-[#3B3F45]"
+              light ? "text-white/80" : "text-[#3B3F45] max-w-[884px]"
             }`}
           >
             {text}

@@ -131,13 +131,17 @@ const help = [
 ];
 
 const faqs = [
-  { q: "How can I sell my used truck?", a: "As a private owner, you can sell your truck by requesting a free valuation through our website. Our team will review your truck details and contact you to discuss the next steps of the sale." },
-  { q: "What information do you need to value my truck?", a: "We need the make, model, registration year, mileage and general condition of the truck. Photos help us understand the vehicle better." },
-  { q: "Can I sell an older truck with high mileage?", a: "Yes. Age and mileage are taken into account in the valuation, but they do not stop you from requesting one." },
-  { q: "Do you buy damaged or non-running trucks?", a: "Tell us about the fault or damage in the valuation form and our team will review the options with you." },
-  { q: "What documents are required to sell my truck?", a: "The documents depend on the vehicle and the seller. See our documents page for a general checklist." },
-  { q: "How are payment and collection arranged?", a: "Once you accept our offer, our team explains the payment terms and arranges a convenient collection with you." },
- 
+  { q: "What factors increase or decrease the price of a used truck in the appraisal?", 
+    a: "The price of a used truck is primarily determined by the make and model (premium and reliable brands, such as Scania or Volvo, tend to hold their value better); the actual mileage relative to its age ; and its overall condition . Rigorous and documented maintenance, along with good mechanical and aesthetic condition, will significantly increase the final valuation." },
+  { q: "Is the online valuation the final offer or subject to review after seeing the truck?", 
+    a: "The initial valuation you receive online is a provisional offer based on the information you provided . While it is our official offer, it is always subject to review and confirmation in person. Upon inspecting the truck, if we detect any undisclosed mechanical issues (such as gearbox problems, engine oil leaks, or a worn clutch), the final price we pay for your truck will be adjusted downwards to reflect the cost of these repairs." },
+  { q: "If the truck is insured, what happens to the truck insurance after the sale?", 
+    a: "Once the purchase is finalized, truck insurance is no longer required, as our company has fleet insurance that covers the vehicle from the time of acquisition and throughout its transport. The current owner must cancel their insurance policy with their company. We will provide the transfer and purchase documentation within 24 hours." },
+  { q: "What is the maximum acceptable mileage and year of manufacture for selling a used truck?", 
+    a: "We buy your truck without strict mileage or year of manufacture limits. Thanks to our business of buying and selling commercial vehicles, we buy your truck regardless of mileage, as the overall condition and operational capability of the vehicle are more important than the number of kilometers driven." },
+  { q: "When is payment made: upon signing, upon delivery of the truck, or after collection?",
+     a: "Full payment of the agreed amount is made immediately after the vehicle is collected . Once our team has inspected the truck and confirmed its condition and documentation, the bank transfer or other agreed payment method is processed." },
+
 ];
 
 export default function Home() {
@@ -185,7 +189,7 @@ export default function Home() {
       </Section>
 
       <ValuationSection title="Receive A Professional Valuation For Your Truck" />
-<Section>
+<Section >
   <SectionTitle
     tag="Recent purchases"
     title="Recently Purchased Trucks Across Spain"
@@ -200,7 +204,7 @@ export default function Home() {
   </div>
 </Section>
 
-      <Testimonials text="Discover what customers have to say about their experience selling a truck with us." />
+      <Testimonials text="Discover what customers have to say about their experience selling a truck with us." className="mb-[110px]" />
 
       <Section bg="light" 
       className="pb-18 md:pb-[110px]">
@@ -215,8 +219,9 @@ export default function Home() {
   ))}
 </div>
       </Section>
-
+<Section bg="white">
       <Manufacturers text="We consider commercial trucks from a wide range of manufacturers. Contact our team to discuss your vehicle." />
+      </Section>
 <Section>
   <SectionTitle
     tag="Your situation, our priority"

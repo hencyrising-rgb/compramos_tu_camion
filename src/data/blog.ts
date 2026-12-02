@@ -9,6 +9,14 @@ import BLOG6 from "../assets/blog/BLOG6.png";
 import BLOG7 from "../assets/blog/BLOG7.png";
 import BLOG8 from "../assets/blog/BLOG8.png";
 import BLOG9 from "../assets/blog/BLOG9.png";
+
+import smallblog1 from "../assets/blog/Container.png";
+import smallblog2 from "../assets/blog/Container2.png";
+import smallblog3 from "../assets/blog/Container3.png";
+import smallblog4 from "../assets/blog/Container4.png";
+import smallblog5 from "../assets/blog/Container5.png";
+
+
 export type Article = { slug: string; title: string; category: string; excerpt: string; image: string };
 
 export const articles: Article[] = [
@@ -26,4 +34,10 @@ export const articles: Article[] = [
 export const categoryNames = ["Tips & Guides", "Truck Buying & Selling", "Legal & Documentation", "Regulations & Low Emission Zones"];
 
 // the 5 articles shown in the sidebar
-export const recentArticles = [articles[0], articles[1], articles[2], articles[4], articles[6]];
+export const recentArticles = [
+  { ...articles[0], image: smallblog1 },
+  { ...articles[1], image: smallblog2 },
+  { ...articles[2], image: smallblog3 },
+  { ...articles[4], image: smallblog4 },
+  { ...articles[6], image: smallblog5 },
+];

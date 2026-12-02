@@ -808,7 +808,7 @@ export default function ValuationForm() {
               </label>
 
               <div
-                className={`mt-2 flex h-[275px] flex-col gap-3 rounded-[10px] border bg-white p-2.5 ${
+                className={`mt-2 flex flex-col gap-3 rounded-[10px] border bg-white p-2.5 ${
                   photoError ? "border-red-500" : "border-[#E1E5EB]"
                 }`}
               >
@@ -820,29 +820,28 @@ export default function ValuationForm() {
                   }}
                   onDragLeave={() => setIsDragging(false)}
                   onDrop={handleDrop}
-                  className={`flex min-h-0 flex-1 cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed px-2 text-center transition-colors ${
+                  className={`flex min-h-0 flex-1 cursor-pointer flex-col items-center rounded-lg border border-dashed px-[35px] py-[30px] text-center transition-colors ${
                     isDragging
                       ? "border-primary bg-primary/5"
                       : "border-[#D0D0D0] bg-[#F3F3F3]"
                   }`}
                 >
-                  <CloudUpload
-                    size={22}
-                    strokeWidth={1.5}
-                    className="text-[#777777]"
-                  />
+                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18.33 8.08697C17.3132 4.0364 13.2053 1.57705 9.15479 2.59384C5.98937 3.38846 3.69092 6.12428 3.4541 9.37928C1.20652 9.74993 -0.31505 11.8724 0.0556011 14.12C0.385092 16.1181 2.11646 17.5814 4.14152 17.5734H7.57865V16.1985H4.14152C2.62292 16.1985 1.39183 14.9674 1.39183 13.4488C1.39183 11.9302 2.62292 10.6991 4.14152 10.6991C4.5212 10.6991 4.82895 10.3914 4.82895 10.0117C4.82551 6.59483 7.5927 3.8221 11.0096 3.8187C13.9674 3.81574 16.5136 5.9068 17.0857 8.80872C17.1133 8.95003 17.1845 9.07912 17.2893 9.17779C17.3942 9.27646 17.5273 9.33972 17.67 9.35866C19.5494 9.62628 20.8559 11.3667 20.5883 13.246C20.348 14.9335 18.9072 16.19 17.2026 16.1985H14.4529V17.5734H17.2026C19.8602 17.5654 22.008 15.4044 22 12.7468C21.9933 10.5346 20.479 8.61194 18.33 8.08697Z" fill="#6C6F73"/>
+<path d="M10.5309 10.8984L7.78125 13.6481L8.75052 14.6174L10.3316 13.0432V19.6356H11.7064V13.0432L13.2806 14.6174L14.2499 13.6481L11.5002 10.8984C11.2321 10.6318 10.7991 10.6318 10.5309 10.8984Z" fill="#6C6F73"/>
+</svg>
 
-                  <span className="mt-2 max-w-full text-[12px] leading-[16px] font-semibold text-dark">
+                  <span className="mt-[11px] max-w-full text-[11px] leading-[11px] font-medium text-dark">
                     {photos.length > 0
                       ? `${photos.length}/${MAX_PHOTOS} photos selected (${totalMB} MB)`
                       : "Choose files or drag & drop them here"}
                   </span>
 
-                  <span className="mt-1 max-w-[260px] text-[10px] leading-[14px] text-[#999999]">
-                    Up to 10 photos, max 5MB each (total 50MB) - JPG, PNG, WEBP
+                  <span className="mt-[10px] max-w-[260px] text-[10px] leading-[10px] text-[#9D9FA2]">
+                    JPEG, and PNG formats, up to 50MB
                   </span>
 
-                  <span className="mt-3 rounded-full border border-primary px-4 py-1.5 text-[11px] leading-[14px] font-medium text-primary">
+                  <span className="mt-[15px] rounded-full border border-primary px-[15px] py-[9px] text-[11px] leading-[11px] font-medium text-primary">
                     {photos.length > 0
                       ? `Add more photos (${photos.length}/${MAX_PHOTOS})`
                       : "Browse Files"}
@@ -900,7 +899,7 @@ export default function ValuationForm() {
                 value={v("damages")}
                 onChange={handleChange}
                 placeholder="Provide an explanation for the damage."
-                className="mt-2 h-[275px] w-full resize-none rounded-[10px] border border-[#E1E5EB] bg-white p-[15px] text-[12px] text-dark outline-none placeholder:text-[#8293AA] focus:border-primary"
+                className="mt-2 h-[195px] w-full resize-none rounded-[10px] border border-[#E1E5EB] bg-white p-[15px] text-[12px] text-dark outline-none placeholder:text-[#8293AA] focus:border-primary"
               />
             </div>
           </>

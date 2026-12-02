@@ -61,7 +61,7 @@ export default function TruckTypeTabs() {
             {/* Button */}
             <Link
               to={item.button.to}
-              className="mt-[30px] mb-[5px] inline-flex w-fit items-center justify-center rounded-[90px] border border-[#092B55] px-[30px] py-[16px] text-[16px] leading-[18.57px] font-medium text-navy transition-colors hover:bg-navy hover:text-white"
+              className="mt-[30px] mb-[5px] inline-flex w-fit items-center justify-center rounded-[90px] border border-[#092B55] p-3 md:px-[30px] md:py-[16px] text-[16px] leading-[18.57px] font-medium text-navy transition-colors hover:bg-navy hover:text-white"
             >
               {item.button.label}
             </Link>

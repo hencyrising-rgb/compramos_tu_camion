@@ -86,13 +86,30 @@ const experience = [
 ];
 
 const faqs = [
-  { q: "Which truck brands do you buy?", a: "We consider trucks from a wide range of manufacturers, including Mercedes-Benz, Volvo, Scania, MAN, DAF, Renault Trucks and Iveco." },
-  { q: "Do you buy older truck models?", a: "Yes. Share your truck's details and we will review it." },
-  { q: "Can I sell my truck regardless of its mileage?", a: "Yes. Mileage is part of the valuation, but it does not stop you from requesting one." },
-  { q: "Do you buy trucks with different body types and configurations?", a: "Yes. Tell us the body type and configuration in the valuation form." },
-  { q: "How do you value different truck makes and models?", a: "We review make, model, registration year, mileage, condition and configuration." },
-  { q: "What information should I provide about my truck?", a: "Make, model, registration year, mileage, condition and any mechanical issues." },
-];
+   {
+    q: "Which types of trucks do you buy?",
+    a: "We consider trucks from a wide range of manufacturers, including Mercedes-Benz, Volvo, Scania, MAN, DAF, Iveco and more.",
+  },
+  {
+    q: "Do you buy older truck models?",
+    a: "Yes. We assess trucks of different ages depending on their specifications, condition and market value.",
+  },
+  {
+    q: "Can I sell my truck regardless of its mileage?",
+    a: "Yes. Mileage is one of the factors considered during valuation, but it does not automatically exclude your truck from being assessed.",
+  },
+  {
+    q: "Do you buy trucks with different body types and configurations?",
+    a: "Yes. We consider different truck types and configurations, including tractor units, rigid trucks, tipper trucks, crane trucks, tankers and other commercial vehicles.",
+  },
+  {
+    q: "How do you value different truck makes and models?",
+    a: "We consider the manufacturer, model, year, mileage, specifications, condition and current market demand to assess each truck.",
+  },
+  {
+    q: "What information should I provide about my truck?",
+    a: "Please share the make/model, registration year, mileage, condition and recent photographs. Additional specifications can help us understand your vehicle better.",
+  },];
 
 export default function SellByMakeModel() {
   return (
@@ -150,9 +167,9 @@ export default function SellByMakeModel() {
               <img src={logo} alt={name} className="max-h-[72px] max-w-[72px] object-contain" />
             </div>
 
-            <h3 className="mt-[20px] text-[20px] leading-[28px] font-semibold text-dark">{name}</h3>
+            <h3 className="mt-[25px] text-[20px] leading-[28px] font-semibold text-dark">{name}</h3>
 
-            <p className="mt-[11px] text-[16px] leading-[28px] text-[#3B3F45]">{text}</p>
+            <p className="mt-[15px] text-[16px] leading-[28px] text-[#3B3F45]">{text}</p>
 
             <div className="mt-auto pt-[25px]">
               <Button variant="outlineDark" href="/get-a-free-valuation#valuation">{button}</Button>
@@ -175,9 +192,9 @@ export default function SellByMakeModel() {
         <SectionTitle center tag="Popular models" title="The ranges and models we search for most" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {models.map((m) => <ImageCard 
-           imageClassName="!h-[220px] w-[300px] p-[20px] "
-            descriptionClassName="text-[16px] leading-[28px] mt-[15px] "
-             titleClassName="text-[20px] text-navy !leading-[20px]"
+           imageClassName="!h-[220px] w-[300px] p-[20px] rounded-[12px] "
+            descriptionClassName="text-[16px] leading-[28px] mt-[15px] mx-[20px]"
+             titleClassName="text-[20px] text-navy !leading-[20px] mx-[20px]"
              className="pb-[30px]"
            key={m.title} {...m} />)}
         </div>
@@ -187,7 +204,7 @@ export default function SellByMakeModel() {
 
       <Section>
         <SectionTitle center tag="Extensive experience" title="Extensive experience in appraising used trucks" />
-        <FeatureGrid items={experience} cols={3} variant="gray" />
+        <FeatureGrid items={experience} cols={3} variant="gray" gapX="gap-[24px]" />
       </Section>
 
       <ValuationSection />

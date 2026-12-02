@@ -19,7 +19,7 @@ const styles = {
     "border border-white/70 text-white hover:bg-white/10",
 
   outlineDark:
-    "border border-[#092B55] text-navy hover:bg-navy hover:text-white",
+    "border border-[#0A0F16] text-[#0A0F16] hover:bg-navy hover:text-white",
 
   success: "bg-success text-white hover:opacity-90",
 };
@@ -38,7 +38,7 @@ export default function Button({
     items-center
     justify-center
     gap-2
-    rounded-full
+    rounded-[60px]
     px-[15px]
     py-2
     text-[12px]
@@ -79,4 +79,3 @@ export default function Button({
     </button>
   );
 }
-  

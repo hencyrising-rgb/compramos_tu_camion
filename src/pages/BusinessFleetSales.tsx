@@ -60,13 +60,32 @@ const simpler: Feature[] = [
 ];
 
 const faqs = [
-  { q: "Can I sell multiple trucks at once?", a: "Yes. We can assess multiple trucks as part of a single enquiry. Share your fleet details with us, and our team will review them." },
-  { q: "Do you buy trucks from transport companies and businesses?", a: "Yes. We work with companies of all sizes, including transport operators." },
-  { q: "Can I sell only part of my fleet?", a: "Yes. You can sell one truck, several trucks or the whole fleet." },
-  { q: "How is the value of a fleet calculated?", a: "Each vehicle is reviewed on its own details, such as make, model, year, mileage and condition." },
-  { q: "Can you arrange collection for multiple trucks?", a: "Yes. We coordinate collection across Spain, including for several vehicles." },
-  { q: "Do I need to prepare each truck before selling?", a: "No special preparation is needed. Our team will tell you what information is useful." },
-];
+
+  {
+    q: "Can I sell multiple trucks at once?",
+    a: "Yes. We can assess multiple trucks as part of a single enquiry. Share your fleet details with us, and our team will review them.",
+  },
+  {
+    q: "Do you buy trucks from transport companies and businesses?",
+    a: "Yes. We work with transport companies, logistics businesses, fleet operators and other commercial businesses looking to sell their trucks.",
+  },
+  {
+    q: "Can I sell only part of my fleet?",
+    a: "Yes. You don't need to sell your entire fleet. We can assess individual vehicles or selected trucks based on your needs.",
+  },
+  {
+    q: "How is the value of a fleet calculated?",
+    a: "Each truck is assessed based on its make, model, age, mileage, condition and current market value. The number of vehicles and their specifications are also considered.",
+  },
+  {
+    q: "Can you arrange collection for multiple trucks?",
+    a: "Yes. Our team coordinates collection arrangements for multiple vehicles. The details and schedule can be discussed with our team.",
+  },
+  {
+    q: "Do I need to prepare each truck before selling?",
+    a: "Not necessarily. Share the current condition and available details of each vehicle so we can assess your fleet and discuss the next steps.",
+  },
+]
 
 export default function BusinessFleetSales() {
   return (
@@ -96,7 +115,7 @@ export default function BusinessFleetSales() {
     title="Support for Your Business Truck Sales"
   />
 
-  <FeatureGrid items={support} cols={3} variant="gray" />
+  <FeatureGrid items={support} cols={3} variant="gray" gapX="gap-[24px]" />
 </Section>
 
       <Section 

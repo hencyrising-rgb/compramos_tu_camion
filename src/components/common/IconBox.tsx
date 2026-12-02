@@ -1,5 +1,6 @@
-
+import { useContext } from "react";
 import type { LucideIcon } from "lucide-react";
+import { SectionBackgroundContext } from "../../data/SectionBackgroundContext";
 
 type Props = {
   icon?: LucideIcon;
@@ -16,9 +17,14 @@ export default function IconBox({
   className = "",
   imageClassName = "",
 }: Props) {
+  const sectionBg = useContext(SectionBackgroundContext);
+
+  const iconBackground =
+    sectionBg === "light" ? "bg-white" : "bg-[#F3F3F3]";
+
   return (
     <span
-      className={`flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#F3F3F3] ${className}`}
+      className={`flex size-10 shrink-0 items-center justify-center rounded-[12px] ${iconBackground} ${className}`}
     >
       {image ? (
         <img

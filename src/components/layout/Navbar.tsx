@@ -1,7 +1,6 @@
 
-
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 import Button from "../common/Button";
@@ -17,8 +16,10 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
-  // Prevent body scrolling when mobile menu is open
+  const isThankYouPage = pathname === "/thank-you";
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
 
@@ -41,9 +42,20 @@ export default function Navbar() {
   return (
     <>
       {/* Navbar */}
-      <header className="absolute inset-x-0 z-40 top-3.5 px-3.5 sm:top-10 sm:px-6 lg:px-10">
-        <div className="mx-auto flex h-[68px] w-full max-w-[1840px] items-center justify-between gap-3 rounded-xl bg-white px-4  sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[100px] xl:px-[30px]">
-
+      <header
+        className={`absolute inset-x-0 z-40 ${
+          isThankYouPage
+            ? "top-2 sm:top-[20px] "
+            : "top-3.5 px-3.5 sm:top-10 sm:px-6 lg:px-10"
+        }`}
+      >
+        <div
+          className={`mx-auto flex w-full max-w-[1840px] items-center justify-between gap-3 rounded-xl ${
+            isThankYouPage
+              ? "h-[60px] bg-[#F3F3F3] px-3 sm:h-[68px] sm:px-5 md:h-[75px] md:px-6 xl:h-[82px] xl:px-[25px]"
+              : "h-[68px] bg-white px-4 sm:h-[78px] sm:px-6 md:h-[90px] md:px-7 xl:h-[100px] xl:px-[30px]"
+          }`}
+        >
           {/* Logo */}
           <Link
             to="/"
@@ -53,7 +65,7 @@ export default function Navbar() {
             <img
               src={logo}
               alt="Compramos Tu Camión"
-              className="h-auto w-[110px] object-contain sm:w-[140px] md:w-[170px] xl:w-[190px] 2xl:w-[224px]"
+              className="h-auto w-[90px] object-contain sm:w-[140px] md:w-[170px] xl:w-[190px] 2xl:w-[224px]"
             />
           </Link>
 
@@ -78,7 +90,6 @@ export default function Navbar() {
 
           {/* Right Side Actions */}
           <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:ml-0">
-
             <LanguageSwitcher />
 
             {/* Desktop CTA */}

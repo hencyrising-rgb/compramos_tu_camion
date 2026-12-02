@@ -31,7 +31,7 @@ const colClass = {
 const cardClass = {
   gray: "rounded-xl bg-[#F3F3F3] px-[30px] py-[30px]",
   white:
-    "min-h-[285px] self-start rounded-[12px] border border-[#E7E7E8] bg-white px-[29px] py-[29px]",
+    "min-h-[285px] rounded-[12px] border border-[#E7E7E8] bg-white px-[30px] py-[30px]",
   plain: "",
 };
 
@@ -44,7 +44,7 @@ export default function FeatureGrid({
 }: Props) {
   return (
     <div
-      className={`grid grid-cols-1 items-start ${gapX} ${colClass[cols]} ${
+      className={`grid grid-cols-1 items-stretch ${gapX} ${colClass[cols]} ${
         cols === 4 ? "lg:[&>div:nth-child(even)]:mt-10" : ""
       }`}
     >
@@ -64,7 +64,7 @@ export default function FeatureGrid({
         ) => (
           <div
             key={title}
-            className={`flex self-start flex-col items-start ${cardClass[variant]} ${itemClassName || ""}`}
+            className={`flex h-full flex-col items-start ${cardClass[variant]} ${itemClassName || ""}`}
           >
             {/* Icon or Image */}
             <IconBox
@@ -75,10 +75,10 @@ export default function FeatureGrid({
               }
               className={
                 variant === "plain"
-                  ? "mb-[20px] size-[58px] rounded-xl border-2 border-[#E7E7E8] bg-[#F3F3F3]"
+                  ? "mb-[20px] size-[58px] rounded-xl border-2 border-[#E7E7E8]"
                   : variant === "white"
-                    ? "size-[58px] rounded-[10px] border border-[#E7E7E8] bg-[#F3F3F3]"
-                    : "size-[58px] bg-white"
+                    ? "size-[58px] rounded-[10px] border border-[#E7E7E8]"
+                    : "size-[58px]"
               }
             />
 
@@ -86,8 +86,8 @@ export default function FeatureGrid({
             <h3
               className={`${
                 variant === "plain"
-                  ? "text-[18px] leading-[22px] md:text-[20px] md:leading-[20px] font-semibold text-navy"
-                  : "mt-[20px] text-[20px] leading-[26px] font-semibold text-[#111827]"
+                  ? "text-[18px] leading-[22px] font-semibold text-navy md:text-[20px] md:leading-[20px]"
+                  : "mt-[20px] text-[20px] leading-[26px] font-semibold text-[#0A0F16]"
               } ${titleClassName} ${itemTitleClass || ""}`}
             >
               {title}

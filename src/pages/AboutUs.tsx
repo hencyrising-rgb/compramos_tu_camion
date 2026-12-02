@@ -43,6 +43,34 @@ const steps = [
   { icon: CircleCheckBig, title: "Complete the Sale", text: "Once the offer is accepted, coordinate the required documentation, payment and collection arrangements." },
 ];
 
+const faqs = [
+  {
+    q: "If I fill out the form, am I obligated to accept the offered price?",
+    a: "No. Filling out the form does not commit you to accepting our offer for your truck. With our personalised service, you can negotiate the price openly and transparently. If we don't reach an agreement, there's nothing to worry about; your data will not be stored.",
+  },
+  {
+    q: "If the truck is in a remote location or has mechanical problems, will the price or costs change?",
+    a: "If the truck is located a long distance from our facilities or requires special recovery services because it is damaged, logistics costs will increase. As these are direct operating expenses for our company, the purchase price will be adjusted to reflect and cover the additional collection and transportation costs.",
+  },
+  {
+    q: "Is the price based on the truck's current condition? Can you reduce the offer if you find undeclared damage?",
+    a: "Our offer is based on the expectation that the truck is in normal condition for its age and mileage. If the physical inspection reveals serious undeclared damage affecting its functionality or safety, such as deep chassis corrosion, poor tyre condition, significant oil leaks or major mechanical faults, the price will be adjusted.",
+  },
+  {
+    q: "Am I released from future responsibilities, such as breakdowns, fines or outstanding road taxes, once the agreement is signed?",
+    a: "Yes. You are released from future responsibility for breakdowns, failures or damage to the truck once the purchase is formalised and ownership is transferred. Our company immediately assumes ownership of the vehicle for administrative purposes. However, as the seller, you remain responsible for paying any outstanding road tax for the current year.",
+  },
+  {
+    q: "How is ownership transferred if the truck was purchased through credit, leasing or renting?",
+    a: "For trucks acquired through leasing or renting, any ownership reservation must be cancelled before ownership can be transferred. This involves two key steps: first, requesting a full payment settlement letter from the financing company to settle the outstanding debt; second, registering and cancelling the charge with the Movable Property Registry (Registro de Bienes Muebles).",
+  },
+  {
+    q: "Can I sell you a truck for spare parts? Will I remain responsible, and do I need to make sure it is registered?",
+    a: "We do not purchase trucks intended exclusively for spare parts. Our business focuses on acquiring complete and functional vehicles, including trucks with repairable faults. If you want to sell a truck exclusively for dismantling or scrap, we recommend contacting a vehicle scrapyard or an authorised treatment centre (CAT).",
+  },
+];
+
+
 export default function AboutUs() {
   return (
     <>
@@ -124,7 +152,7 @@ export default function AboutUs() {
 
       <ValuationSection />
       <Testimonials />
-      <Faq items={defaultFaqs} />
+      <Faq items={faqs} />
     </>
   );
 }

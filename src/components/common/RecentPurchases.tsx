@@ -22,7 +22,7 @@ export default function RecentPurchases({
         title={title}
         text={text}
         action={
-          <Button href="/get-a-free-valuation#valuation">
+          <Button variant = "outlineDark" href="/get-a-free-valuation#valuation">
             I Want to Sell My Truck
           </Button>
         }

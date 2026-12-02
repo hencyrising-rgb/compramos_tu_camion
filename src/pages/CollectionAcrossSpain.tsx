@@ -24,6 +24,7 @@ import image4 from "../assets/Frame (15).png";
 
 
 
+
 const why = [
   { image:image, title: "Secure Payment", text: "Clear payment terms and a reliable transaction process, so you know exactly what to expect at every stage." },
   { image:image2, title: "Professional Valuation", text: "An assessment based on your truck's condition, specifications and current market value." },
@@ -46,12 +47,14 @@ const compareRows = [
 ];
 
 const faqs = [
-  { q: "How can I sell my truck as a private owner?", a: "As a private owner, you can sell your truck by requesting a free valuation through our website. Our team will review your truck details and contact you to discuss the next steps of the sale." },
-  { q: "What information do I need to request a valuation?", a: "We need the make, model, registration year, mileage and general condition of your truck." },
-  { q: "How is my truck's value assessed?", a: "We review your truck's specifications, condition and relevant market considerations." },
-  { q: "What documents are needed to sell my truck?", a: "The documents depend on your vehicle and situation. Our team will explain what applies to you." },
-  { q: "How does payment work?", a: "Our team explains the payment terms when we discuss the offer, before you decide to proceed." },
-  { q: "Can you arrange collection of my truck?", a: "Yes. We coordinate collection across Spain at a time that suits you." },
+  { q: "In which areas of Spain does compramostucamion.es offer coverage?",
+     a: "We offer comprehensive appraisal and purchase services for commercial vehicles throughout the Iberian Peninsula (Spain) . We travel directly to any province and autonomous community, including key logistics hubs such as Madrid, Catalonia (Barcelona), Andalusia (Seville), the Valencian Community, Galicia, and the Basque Country, for free vehicle inspection and collection.Our local service eliminates the need for the carrier or company to move the heavy vehicle out of their province, managing the entire process in person at their own base or branch." },
+  { q: "Is it better to sell used trucks to specialized companies or to individuals?",
+     a: "Selling used trucks to companies specializing in industrial sales is safer, faster, and more profitable than selling to private individuals. While selling to a private individual often involves months of waiting, haggling, the risk of non-payment, and external administrative costs, a specialized company offers an immediate technical valuation, handles 100% of the DGT (Spanish Traffic Authority) paperwork, and guarantees payment before you take possession of the truck.By selling to a professional like compramostucamion.es , you ensure that the vehicles civil liability is transferred instantly through a regulated sales contract, avoiding future claims for hidden defects, a very common problem in transactions between individuals." },
+  { q: " Is it worth using Compramostucamion to sell used trucks in my area?",
+     a: "Yes, using compramostucamion.es 's service in your area is worthwhile because it combines the advantages of a national network with the speed of local service. We come to your exact location to perform the physical inspection of the vehicle, eliminating mileage costs and the need to hire trailers to move the truck to a distant appraisal center.Furthermore, by understanding the export market and the demand in each autonomous community, we offer you a valuation tailored to the reality of your region, guaranteeing transparent treatment, immediate payment, and vehicle collection at no extra charge to you." },
+  { q: "How is the truck collected once the offer has been accepted in my town?",
+     a: "Once you confirm acceptance of our binding offer and immediate payment is processed via bank transfer (or OMF), our team coordinates the collection logistics from our headquarters. We dispatch an authorized driver or a car carrier directly to your base or workshop anywhere in Spain within an agreed timeframe of 24 to 48 hours, without you having to worry about any logistical costs." },
 ];
 
 export default function CollectionAcrossSpain() {

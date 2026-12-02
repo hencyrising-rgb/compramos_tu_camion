@@ -31,7 +31,7 @@ export default function ImageText({
   imageClassName = "",
 }: Props) {
   return (
-    <div className="flex w-full min-w-0 flex-col items-stretch gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-8 xl:gap-[69px]">
+    <div className="flex w-full min-w-0 flex-col items-stretch gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-8 xl:gap-[35px]">
       {/* Content */}
       <div
         className={`order-1 w-full min-w-0 lg:flex-1 ${

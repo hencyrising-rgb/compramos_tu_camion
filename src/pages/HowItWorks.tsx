@@ -27,14 +27,31 @@ const why = [
 ];
 
 const faqs = [
-  { q: "How long does it take to sell my truck?", a: "The time may vary depending on your truck's details, condition and documentation. Once we review your information, our team will guide you through the next steps." },
-  { q: "Is the truck valuation free?", a: "Yes. Requesting a valuation is free and carries no obligation." },
-  { q: "What information do I need to provide to get a valuation?", a: "Your truck's make and model, registration year, mileage, condition, any mechanical issues, recent photographs and your contact details." },
-  { q: "What happens after I receive the valuation?", a: "If you accept our offer, we guide you through the paperwork and arrange collection." },
-  { q: "Do I need to deliver my truck, or can you collect it?", a: "We can coordinate collection of your truck across Spain." },
-  { q: "When will I receive payment for my truck?", a: "Our team explains the payment terms when we discuss the offer with you." },
+  {
+    q: "How long does it take to sell my truck?",
+    a: "The time may vary depending on your truck's details, condition and documentation. Once we review your information, our team will guide you through the next steps.",
+  },
+  {
+    q: "Is the truck valuation free?",
+    a: "Yes. You can request a free valuation without any obligation to accept our offer.",
+  },
+  {
+    q: "What information do I need to provide to get a valuation?",
+    a: "You'll need to share your truck's make, model, registration year, mileage and condition. Recent photographs can also help us assess your vehicle.",
+  },
+  {
+    q: "What happens after I receive the valuation?",
+    a: "Our team will contact you to discuss the offer. If you decide to accept it, we'll guide you through the paperwork and arrange the collection.",
+  },
+  {
+    q: "Do I need to deliver my truck, or can you collect it?",
+    a: "We can arrange collection at an agreed location. Contact our team to discuss the collection arrangements for your vehicle.",
+  },
+  {
+    q: "When will I receive payment for my truck?",
+    a: "Payment arrangements will be discussed and confirmed before completing the sale. Our team will explain the process so you know what to expect.",
+  },
 ];
-
 export default function HowItWorks() {
   return (
     <>

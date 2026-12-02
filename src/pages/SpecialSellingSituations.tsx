@@ -33,14 +33,31 @@ const legal = [
   { image:icon1, title: "Legal support", text: "We work with specialized agencies in Spain to ensure all documentation is legally compliant, the specific circumstances. Simplify your processes and keep up-to-date with all regulations, giving you complete peace of mind." },
 ];
 
-const faqs = [
-  { q: "Can I sell a truck with mechanical problems?", a: "Yes. You can contact us even if your truck has mechanical faults. Share details of the problem and its current condition so we can assess it." },
-  { q: "Can I sell a truck that is under an embargo?", a: "It depends on the situation. Contact our team to explain your circumstances and we will tell you what is possible." },
-  { q: "Can I sell an inherited truck?", a: "Yes. Our team can explain the documentation usually needed in this situation." },
-  { q: "Can I sell my truck if I am retiring from the transport business?", a: "Yes. We can help you understand the steps involved in selling your truck." },
-  { q: "Can I sell a truck that is no longer in working condition?", a: "Tell us about its condition in the valuation form and our team will review the options with you." },
-  { q: "What if I don't have all the truck documents?", a: "Contact us and explain what you have. We will tell you what is needed to move forward." },
-];
+const faqs = [ {
+    q: "Can I sell a truck with mechanical problems?",
+    a: "Yes. You can contact us even if your truck has mechanical faults. Share details of the problem and its current condition, and we'll assess it.",
+  },
+  {
+    q: "Can I sell a truck that is under an embargo?",
+    a: "It depends on the legal and administrative circumstances. An embargo may affect the transfer or sale of the vehicle. Contact us with the relevant details so the situation can be reviewed before proceeding.",
+  },
+  {
+    q: "Can I sell an inherited truck?",
+    a: "Yes, provided the necessary inheritance and ownership documentation is in place. The required paperwork may depend on your specific circumstances.",
+  },
+  {
+    q: "Can I sell my truck if I am retiring from the transport business?",
+    a: "Yes. Whether you're closing your business, we can help you explore the sale of one or more trucks.",
+  },
+  {
+    q: "Can I sell a truck that has a large outstanding loan?",
+    a: "You don't have to settle the loan before contacting us. Tell us whether the truck is financed, and our team can help you understand the available options.",
+  },
+  {
+    q: "What if I don't have all the truck documents?",
+    a: "Not all the required documents may be available. We can explore what information may be needed, although the sale cannot be completed until the required documentation is available.",
+  },
+]
 
 export default function SpecialSellingSituations() {
   return (
@@ -85,7 +102,7 @@ export default function SpecialSellingSituations() {
 
       <Section>
         <SectionTitle center tag="Secure and legal sale" title="Forget the Paperwork: 100% Secure and Legal Sale" />
-        <FeatureGrid items={legal} cols={3} variant="gray" />
+        <FeatureGrid items={legal} cols={3} variant="gray" gapX="gap-[24px]" />
       </Section>
 
       <ValuationSection />

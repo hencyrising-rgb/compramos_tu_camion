@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import Hero from "../components/common/Hero";
 import Section from "../components/common/Section";
@@ -12,16 +13,21 @@ const ALL = "All Articles";
 
 const categories = [
   { name: ALL, count: articles.length },
-  ...categoryNames.map((name) => ({ name, count: articles.filter((a) => a.category === name).length })),
+  ...categoryNames.map((name) => ({
+    name,
+    count: articles.filter((a) => a.category === name).length,
+  })),
 ];
 
 export default function Blog() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(ALL);
 
-  // filter by category and by search text
+  // Filter by category and search text
   const visible = articles.filter(
-    (a) => (category === ALL || a.category === category) && a.title.toLowerCase().includes(search.toLowerCase())
+    (a) =>
+      (category === ALL || a.category === category) &&
+      a.title.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -37,32 +43,45 @@ export default function Blog() {
       />
 
       <Section>
-        <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
-          <div>
+        <div className="grid gap-[36px] lg:grid-cols-[1fr_380px]">
+
+          {/* Blog Sidebar - First on mobile/tablet */}
+          <div className="order-1 min-w-0 lg:order-2">
+            <BlogSidebar
+              search={search}
+              onSearch={setSearch}
+              categories={categories}
+              activeCategory={category}
+              onCategory={setCategory}
+              recent={recentArticles}
+            />
+          </div>
+
+          {/* Articles - First on desktop */}
+          <div className="order-2 min-w-0 lg:order-1">
             <Tag>Latest articles</Tag>
-            <h2 className="mb-8 mt-3 text-2xl font-medium text-navy md:text-3xl">Explore Our Latest Guides</h2>
+
+            <h2 className="mb-[41px] mt-[15px] text-2xl leading-[40px] font-medium text-navy md:text-[40px]">
+              Explore Our Latest Guides
+            </h2>
 
             {visible.length === 0 ? (
               <p className="text-sm">No articles found.</p>
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {visible.map((a) => <ArticleCard key={a.slug} {...a} />)}
+              <div className="grid gap-[21px] sm:grid-cols-2 xl:grid-cols-3">
+                {visible.map((a) => (
+                  <ArticleCard key={a.slug} {...a} />
+                ))}
               </div>
             )}
           </div>
 
-          <BlogSidebar
-            search={search}
-            onSearch={setSearch}
-            categories={categories}
-            activeCategory={category}
-            onCategory={setCategory}
-            recent={recentArticles}
-          />
         </div>
       </Section>
 
-      <Testimonials />
+      <div className="mb-[110px]">
+        <Testimonials />
+      </div>
     </>
   );
 }

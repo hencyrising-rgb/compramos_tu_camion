@@ -95,6 +95,36 @@ const prepare = [
     text: "Upload useful photographs showing the truck's exterior, interior and relevant equipment.",
   },
 ];
+const faqs = [
+  {
+    q: "How is the valuation of a used truck calculated in Spain?",
+    a: "The value of a used truck is determined by its make and model, first registration year, mileage, axle configuration, Euro emissions standard and overall condition of the chassis and specialist equipment, such as cranes or tipper systems.",
+  },
+  {
+    q: "Can I get my truck valued using its registration number?",
+    a: "Yes. The valuation considers important technical details such as the first registration year, chassis configuration, mileage and Euro emissions standard to provide an estimate based on the professional truck market in Spain.",
+  },
+  {
+    q: "Can you value my truck without taking it to a workshop?",
+    a: "Yes. You can get your truck valued entirely online through our form or by phone, without travelling to a workshop or interrupting your business operations. If you accept the offer, our technical team will visit your truck's location for a final physical inspection.",
+  },
+  {
+    q: "How long does it take to receive a valuation and payment for my truck?",
+    a: "The initial online valuation is processed in less than one hour after submitting the completed form and photographs. Once you accept the offer and the final inspection is completed, payment is made by immediate bank transfer before the truck is collected.",
+  },
+  {
+    q: "Can I value trucks from different manufacturers on one platform?",
+    a: "Yes. Our platform allows you to value used trucks from all major manufacturers, including Mercedes-Benz, Volvo, Scania, MAN, DAF, Iveco, Renault Trucks, Nissan and Isuzu. We assess different types of vehicles, including tractor units, rigid trucks, concrete mixers, tipper trucks and refrigerated trucks.",
+  },
+  {
+    q: "Which companies offer free online truck valuations?",
+    a: "Compramostucamion.es offers a completely free, no-obligation online truck valuation service. Individuals, businesses and self-employed professionals can discover the market value of their commercial vehicles in less than one hour.",
+  },
+  {
+    q: "What factors determine the value of my truck?",
+    a: "Five key factors are considered: make and model, registration year and mileage, engine and transmission condition, body type or additional equipment, and the validity of required documentation, including ITV, tachograph records and maintenance history.",
+  },
+];
 
 export default function GetFreeValuation() {
   const location = useLocation();
@@ -162,7 +192,7 @@ export default function GetFreeValuation() {
           tag="Why a professional valuation?"
           title="Understand Your Truck's Value Before You Sell"
         />
-        <FeatureGrid items={why} cols={4} variant="white" />
+        <FeatureGrid items={why} cols={4} variant="white" gapX="gap-[24px]" />
       </Section>
 
       <Section className="mb-18 md:mb-[110px]">
@@ -185,7 +215,7 @@ export default function GetFreeValuation() {
           tag="Prepare your truck details"
           title="Help Us Understand Your Truck's Value"
         />
-        <FeatureGrid items={prepare} cols={3} variant="gray" />
+        <FeatureGrid items={prepare} cols={3} variant="gray" gapX="gap-[24px]" />
       </Section>
 
       <div id="valuation" className="scroll-mt-24">
@@ -193,7 +223,7 @@ export default function GetFreeValuation() {
       </div>
 
       <Testimonials />
-      <Faq items={defaultFaqs} />
+      <Faq items={faqs} />
     </>
   );
 }

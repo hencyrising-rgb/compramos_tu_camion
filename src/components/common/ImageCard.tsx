@@ -44,7 +44,7 @@ export default function ImageCard({
 </h3>
 
         {text && (
-          <p className={`mt-[10px] text-[14px] leading-[22px] text-gray ${descriptionClassName}`}>
+          <p className={`mt-[10px] text-[14px] leading-[22px] text-[#6B7280] ${descriptionClassName}`}>
             {text}
           </p>
         )}

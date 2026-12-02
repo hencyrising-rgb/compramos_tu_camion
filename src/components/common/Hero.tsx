@@ -27,7 +27,7 @@ export default function Hero({
 }: Props) {
   return (
     <section className="w-full overflow-hidden bg-white px-2.5 pt-2.5 sm:px-5 sm:pt-5">
-      <div className="relative min-h-[620px] w-full overflow-hidden rounded-[20px] sm:h-[calc(100dvh-2rem)] sm:min-h-[640px] sm:max-h-[910px]">
+      <div className="relative min-h-[620px] w-full overflow-hidden rounded-b-[20px] sm:h-[calc(100dvh-2rem)] sm:min-h-[640px] sm:max-h-[910px] sm:rounded-[20px]">
         {/* Background Image */}
         {image && (
           <img
@@ -43,7 +43,7 @@ export default function Hero({
 
         {/* Hero Content */}
         <Container className="relative z-20 flex min-h-[620px] w-full items-center justify-center py-16 text-center sm:h-full sm:min-h-0 sm:justify-start sm:py-16 sm:text-left">
-          <div className="mx-auto w-full sm:mx-0 sm:max-w-2xl py-16">
+          <div className="mx-auto w-full py-16 sm:mx-0 sm:max-w-2xl">
             <Tag hero className="mt-[15px] text-primary">
               {tag}
             </Tag>

@@ -37,13 +37,34 @@ const process = [
 ];
 
 const faqs = [
-  { q: "What documents are generally required to sell a truck in Spain?", a: "You will generally need the vehicle registration certificate (Permiso de Circulación), technical inspection card (Tarjeta ITV) and valid identification of the registered owner. Additional documents may be required depending on the circumstances." },
-  { q: "Do I need the original truck documents?", a: "Our team can explain which originals or copies are needed for your situation." },
-  { q: "Can I sell a truck if the ITV has expired?", a: "Contact us with the details and we will tell you what applies." },
-  { q: "What documents are required if the truck belongs to a company?", a: "Company and ownership information, representative identification or authorization where applicable, and the vehicle and sale documentation." },
-  { q: "What if I have inherited the truck?", a: "Contact us and explain your situation. We will tell you what documentation is needed." },
-  { q: "Can I sell a truck if I have lost the Permiso de Circulación?", a: "Contact our team to discuss what is needed to move forward." },
-];
+   {
+    q: "What documents are generally required to sell my truck in Spain?",
+    a: "You will generally need the vehicle registration certificate (Permiso de Circulación), technical inspection card (Tarjeta ITV) and available identification of the registered owner. Additional documents may be required depending on the circumstances.",
+  },
+  {
+    q: "Do I need the original truck documents?",
+    a: "Original documentation is generally required to complete the transfer. If any document is missing, let us know so we can discuss the available options.",
+  },
+  {
+    q: "Can I sell a truck if the ITV has expired?",
+    a: "An expired ITV does not necessarily prevent you from requesting a valuation. However, it may affect how the vehicle can be transferred or moved, depending on the circumstances.",
+  },
+  {
+    q: "What documents are required if the truck belongs to a company?",
+    a: "You may need additional company documentation proving that the person handling the sale is authorised to represent the company, alongside the vehicle documents.",
+  },
+  {
+    q: "What if I have inherited the truck?",
+    a: "You may need inheritance documents and proof that the vehicle has been transferred into your name. The exact requirements depend on the inheritance situation.",
+  },
+  {
+    q: "Can I sell a truck if I no longer have the Permiso de Circulación?",
+    a: "You may need to obtain a duplicate from the relevant authority before completing the sale. Contact us to discuss your situation.",
+  },
+  {
+    q: "Do you buy trucks without a valid ITV?",
+    a: "If the truck is not currently road-legal or has an expired ITV, we can still review the truck depending on its condition and specifications. The documents required may differ based on your specific case.",
+  },];
 
 export default function DocumentsRequired() {
   return (
@@ -67,7 +88,7 @@ export default function DocumentsRequired() {
           button={{ label: "Start Your Valuation" }}
         />
       </Section>
-<Section>
+<Section className="mb-18 md:mb-[110px]">
   <SectionTitle center tag="For individual owners" title="Documents You May Need as a Private Seller" />
 
   <div className="grid gap-5 lg:grid-cols-2">
@@ -123,21 +144,56 @@ export default function DocumentsRequired() {
     </div>
   </div>
 </Section>
-
+<Section bg="light" className="pb-18 md:pb-[110px]">
       <Manufacturers />
+      </Section>
 
       <Section className="mb-18 md:mb-[110px]">
         <SectionTitle center tag="For business sellers" title="Documentation for Company-Owned Trucks" />
         <FeatureGrid items={company} cols={3} variant="gray"
-        titleClassName="!leading-[32px]" />
+        titleClassName="!leading-[32px]" gapX="gap-[24px]" />
       </Section>
 
       <CtaBanner withCall title="Not Sure Which Documents You Need?" text="Tell us about your truck and your selling situation. Our team can help you understand which information may be needed to review your request." />
 
       <Section>
-        <SectionTitle center tag="Understand the process" title="From Document Review to Completing the Sale" />
-        <FeatureGrid items={process} cols={2} variant="white" />
-      </Section>
+  <SectionTitle
+    center
+    tag="Understand the process"
+    title="From Document Review to Completing the Sale"
+  />
+
+  <div className="mt-[40px] grid grid-cols-1 gap-x-[24px] gap-y-[20px] md:grid-cols-2">
+    {process.map(({ image, icon: Icon, title, text }) => (
+      <div
+        key={title}
+        className="rounded-xl border border-[#E7E7E8] bg-white px-[25px] py-[35px]"
+      >
+        {/* Icon */}
+        <div className="flex size-[48px] items-center justify-center rounded-xl border border-[#E7E7E8] bg-[#F3F3F3]">
+          {image ? (
+            <img
+              src={image}
+              alt=""
+              className="size-[24px] object-contain"
+            />
+          ) : Icon ? (
+            <Icon size={24} className="text-primary" />
+          ) : null}
+        </div>
+
+        {/* Content */}
+        <h3 className="mt-[20px] text-[20px] leading-[20px] font-semibold text-[#0A0F16]">
+          {title}
+        </h3>
+
+        <p className="mt-[20px] text-[16px] leading-[28px] text-[#3B3F45]">
+          {text}
+        </p>
+      </div>
+    ))}
+  </div>
+</Section>
 
       <ValuationSection />
       <Faq items={faqs} />

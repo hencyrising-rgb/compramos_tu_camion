@@ -36,12 +36,34 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "What types of trucks do you buy?", a: "We buy a wide range of commercial vehicles, including tractor units, rigid trucks, tipper trucks, crane trucks, tankers, concrete mixers and other specialist vehicles." },
-  { q: "Do you buy trucks of all makes and models?", a: "We consider trucks from a wide range of manufacturers. Share your vehicle details and we will review them." },
-  { q: "Can I sell an old or high-mileage truck?", a: "Yes. Age and mileage are part of the valuation, but they do not stop you from requesting one." },
-  { q: "Do you buy trucks with mechanical faults or damage?", a: "Tell us about the fault or damage in the valuation form and our team will review the options with you." },
-  { q: "How is my truck's value calculated?", a: "We review the make, model, registration year, mileage, equipment, condition and relevant market factors." },
-  { q: "Can I sell more than one type of truck in a single enquiry?", a: "Yes. Share the details of each vehicle and our team will review them together." },
+  {
+    q: "What types of trucks do you buy?",
+    a: "We buy a wide range of commercial vehicles, including tractor units, rigid trucks, tipper trucks, crane trucks, tankers, concrete mixer trucks and other specialist vehicles.",
+  },
+  {
+    q: "Do you buy trucks of all makes and models?",
+    a: "We consider trucks from different manufacturers, makes and models. Each vehicle is assessed individually based on its specifications, condition and market value.",
+  },
+  {
+    q: "Can I sell an old or high-mileage truck?",
+    a: "Yes. We consider older trucks and vehicles with high mileage. Their age and mileage are taken into account during the valuation.",
+  },
+  {
+    q: "Do you buy trucks with mechanical faults or damage?",
+    a: "Yes. You can submit details of trucks with mechanical problems or damage. We assess each vehicle based on its current condition.",
+  },
+  {
+    q: "How is my truck's value calculated?",
+    a: "We consider factors such as the truck's make, model, age, mileage, specifications, overall condition and current market demand.",
+  },
+  {
+    q: "Can I sell more than one type of truck in a single enquiry?",
+    a: "Yes. You can submit details of multiple trucks, even if they belong to different categories. Our team will review each vehicle individually.",
+  },
+  {
+    q: "How do I get an offer for my truck?",
+    a: "Complete our online valuation form with your truck's details and photographs. Our team will review the information and contact you to discuss a potential offer.",
+  },
 ];
 
 export default function TruckTypes() {
