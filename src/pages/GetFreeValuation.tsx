@@ -25,9 +25,6 @@ import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
 import PillCheckList from "../components/common/PillCheckList";
-
-import { defaultFaqs } from "../data/common";
-
 import bg from "../assets/hero-background/background8.png";
 import image from "../assets/image 49.png";
 import icon from "../assets/SVG (14).png";

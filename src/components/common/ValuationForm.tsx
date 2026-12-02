@@ -13,7 +13,6 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  CloudUpload,
   Info,
   Search,
   X,

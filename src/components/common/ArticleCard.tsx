@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import type { Article } from "../../data/blog";
 
 export default function ArticleCard({
-  slug,
   title,
   category,
   excerpt,

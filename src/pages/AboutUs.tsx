@@ -10,7 +10,6 @@ import TruckLinkGrid from "../components/common/TruckLinkGrid";
 import ValuationSection from "../components/common/ValuationSection";
 import Testimonials from "../components/common/Testimonials";
 import Faq from "../components/common/Faq";
-import { defaultFaqs } from "../data/common";
 import PillCheckList from "../components/common/PillCheckList";
 import bg from "../assets/hero-background/background7.png"
 import image from "../assets/img5.png";
